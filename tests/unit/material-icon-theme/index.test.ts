@@ -4,11 +4,7 @@ import {
   resolveFolderIcon,
   resolveFolderIconName,
 } from '@/materialifyIcons/index';
-import {
-  DEFAULT_FILE_ICON,
-  DEFAULT_FOLDER_ICON,
-  DEFAULT_FOLDER_OPEN_ICON,
-} from '@/util';
+import { DEFAULT_FOLDER_ICON, DEFAULT_FOLDER_OPEN_ICON } from '@/util';
 
 const emptyIcons: any[] = [];
 const mockPlugin = {
