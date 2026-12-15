@@ -36,7 +36,7 @@ export class FileManager {
           `Renamed old file ${normalizedFilename} to ${newFilename} due to duplication`,
         );
         new Notice(
-          `[${config.PLUGIN_NAME}] Renamed ${normalizedFilename} to ${newFilename} to avoid duplication.`,
+          `[${config.PluginName}] Renamed ${normalizedFilename} to ${newFilename} to avoid duplication.`,
           8000,
         );
       } else {
@@ -44,7 +44,7 @@ export class FileManager {
           `Could not create icons with duplicated file names (file name: ${normalizedFilename})`,
         );
         new Notice(
-          `[${config.PLUGIN_NAME}] Could not create duplicated icon name (${normalizedFilename})`,
+          `[${config.PluginName}] Could not create duplicated icon name (${normalizedFilename})`,
           8000,
         );
       }

@@ -94,7 +94,7 @@ export default async function checkMissingIcons(
 
   if (missingIcons.size !== 0) {
     new Notice(
-      `[${config.PLUGIN_NAME}] Background Check: found missing icons. Adding missing icons...`,
+      `[${config.PluginName}] Background Check: found missing icons. Adding missing icons...`,
       10000,
     );
   }
@@ -113,7 +113,7 @@ export default async function checkMissingIcons(
 
   if (missingIcons.size !== 0) {
     new Notice(
-      `[${config.PLUGIN_NAME}] Background Check: added missing icons`,
+      `[${config.PluginName}] Background Check: added missing icons`,
       10000,
     );
   }

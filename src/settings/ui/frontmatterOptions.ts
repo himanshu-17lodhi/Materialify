@@ -86,13 +86,13 @@ export default class FrontmatterOptions extends IconFolderSetting {
         btn.setButtonText('Refresh').onClick(async () => {
           if (!this.plugin.getSettings().iconInFrontmatterEnabled) {
             new Notice(
-              `[${config.PLUGIN_NAME}] Please enable "Use icon in frontmatter".`,
+              `[${config.PluginName}] Please enable "Use icon in frontmatter".`,
             );
             return;
           }
 
           new Notice(
-            `[${config.PLUGIN_NAME}] Refreshing icons from frontmatter, please wait...`,
+            `[${config.PluginName}] Refreshing icons from frontmatter, please wait...`,
           );
 
           const files = this.plugin.app.vault.getMarkdownFiles();
@@ -116,7 +116,7 @@ export default class FrontmatterOptions extends IconFolderSetting {
             if (typeof iconName !== 'string') {
               const message = `${file.path}\nFrontmatter property type \`${frontmatterIconKey}\` has to be of type \`text\`.`;
               logger.warn(message);
-              new Notice(`[${config.PLUGIN_NAME}]\n${message}`);
+              new Notice(`[${config.PluginName}]\n${message}`);
               continue;
             }
 
@@ -130,7 +130,7 @@ export default class FrontmatterOptions extends IconFolderSetting {
             if (typeof iconColor !== 'string') {
               const message = `${file.path}\nFrontmatter property type \`${frontmatterIconColorKey}\` has to be of type \`text\`.`;
               logger.warn(message);
-              new Notice(`[${config.PLUGIN_NAME}]\n${message}`);
+              new Notice(`[${config.PluginName}]\n${message}`);
               continue;
             }
 
@@ -141,7 +141,7 @@ export default class FrontmatterOptions extends IconFolderSetting {
             this.plugin.addIconColor(file.path, iconColor);
           }
           new Notice(
-            `[${config.PLUGIN_NAME}] Refreshed icons from frontmatter. Please restart Obsidian to see the changes.`,
+            `[${config.PluginName}] Refreshed icons from frontmatter. Please restart Obsidian to see the changes.`,
           );
         });
       });

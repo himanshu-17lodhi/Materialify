@@ -158,14 +158,14 @@ export default class BookmarkInternalPlugin extends InternalPluginInjector {
       !this.plugin.app.internalPlugins.getPluginById('file-explorer').enabled
     ) {
       console.info(
-        `[${config.PLUGIN_NAME}/Bookmarks] Skipping bookmark internal plugin registration because file-explorer is not enabled.`,
+        `[${config.PluginName}/Bookmarks] Skipping bookmark internal plugin registration because file-explorer is not enabled.`,
       );
       return;
     }
 
     if (!this.enabled) {
       console.info(
-        `[${config.PLUGIN_NAME}/Bookmarks] Skipping bookmark internal plugin registration because it's not enabled.`,
+        `[${config.PluginName}/Bookmarks] Skipping bookmark internal plugin registration because it's not enabled.`,
       );
       return;
     }

@@ -9,7 +9,7 @@ import {
 
 import { registerWorkspaceEvents } from '@/plugin/workspaceEvents';
 
-import {unloadPlugin} from './engine/unload';
+import { unloadPlugin } from './engine/unload';
 import {
   ExplorerView,
   InlineTitleView,
@@ -44,7 +44,7 @@ import { calculateInlineTitleSize } from '@/utils/text';
 import ChangeColorModal from './ui/change-color-modal';
 import { logger } from '@/lib/logger-service';
 import { EventEmitter } from '@/events/emitter';
-import IconizeAPI, { getApi } from './lib/api';
+import IconService, { getApi } from './lib/service';
 import { Icon, IconPackManager } from './engine';
 import {
   getNormalizedName,
@@ -58,9 +58,6 @@ export interface FolderIconObject {
   iconColor?: string;
 }
 
-/**
- * Main Obsidian plugin implementation for Materialify (Iconize).
- */
 export default class IconizePlugin extends Plugin {
   private data: Record<
     string,
@@ -79,7 +76,7 @@ export default class IconizePlugin extends Plugin {
 
   public iconPackManager: IconPackManager;
 
-  public api: IconizeAPI;
+  public api: IconService;
 
   public getUsedIcons(): Set<string> {
     // Used icons in paths.
@@ -97,9 +94,8 @@ export default class IconizePlugin extends Plugin {
   }
 
   async onload() {
-
     console.log('[Materialify] onload started');
-    
+
     await this.loadIconFolderData();
 
     logger.toggleLogging(this.getSettings().debugMode);
@@ -708,14 +704,14 @@ export default class IconizePlugin extends Plugin {
 
             if (typeof newIconName !== 'string') {
               new Notice(
-                `[${config.PLUGIN_NAME}] Frontmatter property type \`icon\` has to be of type \`text\`.`,
+                `[${config.PluginName}] Frontmatter property type \`icon\` has to be of type \`text\`.`,
               );
               return;
             }
 
             if (newIconColor && typeof newIconColor !== 'string') {
               new Notice(
-                `[${config.PLUGIN_NAME}] Frontmatter property type \`iconColor\` has to be of type \`text\`.`,
+                `[${config.PluginName}] Frontmatter property type \`iconColor\` has to be of type \`text\`.`,
               );
               return;
             }
@@ -980,10 +976,10 @@ export default class IconizePlugin extends Plugin {
   }
 
   /**
-   * Returns a possible data path by the given value. This function checks for
+   * Returns a possible data path by the given value - This function checks for
    * direct icon and custom rules.
    * @param value String that will be used to find the data path.
-   * @returns String that is the data path or `undefined` if no data path was found.
+   * @returns String that is the data path or `undefined` if no data path was found
    */
   getDataPathByValue(value: string): string | undefined {
     return Object.entries(this.data).find(([k, v]) => {

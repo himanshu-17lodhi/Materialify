@@ -1,6 +1,3 @@
-// TODO: Optimize the code to reduce the number of iterations and improve the
-// performance.
-
 import { syntaxTree, tokenClassNodeProp } from '@codemirror/language';
 import icon from '@/lib/icon';
 import {

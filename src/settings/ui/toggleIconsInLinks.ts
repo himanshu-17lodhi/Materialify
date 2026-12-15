@@ -16,7 +16,7 @@ export default class ToggleIconsInLinks extends IconFolderSetting {
             this.plugin.getSettings().iconsInLinksEnabled = enabled;
             await this.plugin.saveIconFolderData();
             new Notice(
-              `[${config.PLUGIN_NAME}] Obsidian has to be restarted for this change to take effect.`,
+              `[${config.PluginName}] Obsidian has to be restarted for this change to take effect.`,
             );
           });
       });
