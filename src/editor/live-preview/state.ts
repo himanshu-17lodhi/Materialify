@@ -8,7 +8,7 @@ import {
   RangeValue,
   StateField,
 } from '@codemirror/state';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 
 export type PositionField = StateField<RangeSet<IconPosition>>;
 
@@ -19,7 +19,7 @@ type UpdateRangeFunc = (
   remove: boolean,
 ) => void;
 
-function checkForSourceMode(plugin: IconizePlugin): boolean {
+function checkForSourceMode(plugin: IconHost): boolean {
   let isSourceMode = false;
   // Iterate over all leaves to check if any is in source mode
   plugin.app.workspace.iterateAllLeaves((leaf) => {
@@ -51,7 +51,7 @@ class IconPosition extends RangeValue {
  * Builds a position field for the editor state. This field will track the
  * positions of the icons in the document.
  **/
-export const buildPositionField = (plugin: IconizePlugin) => {
+export const buildPositionField = (plugin: IconHost) => {
   /**
    * Checks the ranges of the icons in the document. If the range is not
    * excluded, the range is added to the range set. If the range is excluded,

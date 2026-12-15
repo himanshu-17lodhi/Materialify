@@ -1,12 +1,12 @@
 import { App, FuzzyMatch, FuzzySuggestModal } from 'obsidian';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { type Icon } from '@/engine';
 import dom from '@/utils/dom';
 import { saveIconToIconPack } from '@/util';
 import { getSvgFromLoadedIcon, nextIdentifier } from '@/engine/util';
 
 export default class IconsPickerModal extends FuzzySuggestModal<any> {
-  private plugin: IconizePlugin;
+  private plugin: IconHost;
   private path: string;
 
   private renderIndex = 0;
@@ -15,7 +15,7 @@ export default class IconsPickerModal extends FuzzySuggestModal<any> {
 
   public onSelect: (iconName: string) => void | undefined;
 
-  constructor(app: App, plugin: IconizePlugin, path: string) {
+  constructor(app: App, plugin: IconHost, path: string) {
     super(app);
     this.plugin = plugin;
     this.path = path;
@@ -80,9 +80,7 @@ export default class IconsPickerModal extends FuzzySuggestModal<any> {
 
   onChooseItem(item: Icon | string): void {
     const iconNameWithPrefix =
-      typeof item === 'object'
-        ? item.prefix + item.name
-        : item;
+      typeof item === 'object' ? item.prefix + item.name : item;
     dom.createIconNode(this.plugin, this.path, iconNameWithPrefix);
     this.onSelect?.(iconNameWithPrefix);
     this.plugin.addFolderIcon(this.path, item);
@@ -120,7 +118,7 @@ export default class IconsPickerModal extends FuzzySuggestModal<any> {
     if (item.item.name !== 'default') {
       el.innerHTML = `<div>${
         el.innerHTML
-      }</div><div class="iconize-icon-preview">${getSvgFromLoadedIcon(
+      }</div><div class="ic-icon-preview">${getSvgFromLoadedIcon(
         this.plugin,
         item.item.prefix,
         item.item.name,

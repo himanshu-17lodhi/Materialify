@@ -1,9 +1,9 @@
 import { Icon } from '@/engine';
 import { nextIdentifier } from '@/engine/util';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 
 export default function getIconByName(
-  plugin: IconizePlugin,
+  plugin: IconHost,
   iconNameWithPrefix: string,
 ): Icon | null {
   const iconNextIdentifier = nextIdentifier(iconNameWithPrefix);

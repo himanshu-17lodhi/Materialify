@@ -6,13 +6,13 @@ import {
   nextIdentifier,
 } from '@/engine/util';
 import { logger } from '@/lib/logger-service';
-import IconizePlugin, { FolderIconObject } from '@/main';
+import IconHost, { FolderIconObject } from '@/main';
 import dom from '@/utils/dom';
 
 import { Notice } from 'obsidian';
 
 export default async function checkMissingIcons(
-  plugin: IconizePlugin,
+  plugin: IconHost,
   data: [string, string | FolderIconObject][],
 ): Promise<void> {
   const missingIcons: Set<Icon> = new Set();

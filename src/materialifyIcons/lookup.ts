@@ -1,4 +1,4 @@
-import type IconizePlugin from '@/main';
+import type IconHost from '@/main';
 import { getNormalizedName } from '@/engine';
 
 import {
@@ -48,11 +48,8 @@ const rootFolderNames = normalizeRecord(
 );
 const languageIds = normalizeRecord(materialIconThemeManifest.languageIds);
 
-/**
- * Tries to find a resolved icon name in any of the loaded icon packs.
- */
 export const toIconizeIconName = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   materialIconName?: string,
 ): string | undefined => {
   if (!materialIconName) return undefined;
@@ -99,7 +96,7 @@ export const normalizeLookupKey = (key: string): string =>
  * @returns Resolved icon identifier, or undefined if no mapping matches.
  */
 export const resolveMappedFileIconName = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   normalizedPath: string,
   fileName: string,
 ): string | undefined => {
@@ -131,7 +128,7 @@ export const resolveMappedFileIconName = (
  * @param extension File extension to match.
  */
 export const resolveInferredLanguageIconForExtension = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   extension: string,
 ): string | undefined => {
   const normalizedExt = extension.toLowerCase();
@@ -184,7 +181,7 @@ export const resolveInferredLanguageIconForExtension = (
  * @param expanded Whether the folder is expanded.
  */
 export const resolveFolderIconName = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   path: string,
   expanded = false,
 ): string | undefined => {

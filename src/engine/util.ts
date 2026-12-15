@@ -2,7 +2,7 @@ import { logger } from '@/lib/logger-service';
 import { IconPack } from './icon-pack';
 import svg from '@/utils/svg';
 import { Icon } from '.';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 
 /**
  * Normalizes an icon name by converting hyphenated or underscored strings to PascalCase.
@@ -33,7 +33,7 @@ export function nextIdentifier(iconName: string): number {
  * @param iconName Name of the icon.
  */
 export function getSvgFromLoadedIcon(
-  plugin: IconizePlugin,
+  plugin: IconHost,
   iconPrefix: string,
   iconName: string,
 ): string {

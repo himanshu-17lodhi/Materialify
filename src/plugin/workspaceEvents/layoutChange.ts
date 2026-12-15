@@ -1,6 +1,6 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 
-export function register(plugin: IconizePlugin): void {
+export function register(plugin: IconHost): void {
   plugin.registerEvent(
     plugin.app.workspace.on('layout-change', () => {
       plugin.handleChangeLayout();

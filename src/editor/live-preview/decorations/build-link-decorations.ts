@@ -1,4 +1,4 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { Decoration, EditorView } from '@codemirror/view';
 import { MarkdownView, editorInfoField } from 'obsidian';
 import { RangeSetBuilder } from '@codemirror/state';
@@ -7,10 +7,7 @@ import icon from '@/lib/icon';
 import { IconInLinkWidget } from '@/editor/live-preview/widgets';
 import { HeaderToken } from '@/utils/text';
 
-export const buildLinkDecorations = (
-  view: EditorView,
-  plugin: IconizePlugin,
-) => {
+export const buildLinkDecorations = (view: EditorView, plugin: IconHost) => {
   const builder = new RangeSetBuilder<Decoration>();
   const mdView = view.state.field(editorInfoField) as MarkdownView;
 

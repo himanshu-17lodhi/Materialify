@@ -1,5 +1,5 @@
 import { TAbstractFile, View, WorkspaceLeaf } from 'obsidian';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 
 interface FileExplorerWorkspaceLeaf extends WorkspaceLeaf {
   containerEl: HTMLElement;
@@ -11,9 +11,9 @@ interface FileExplorerView extends View {
 }
 
 export default abstract class InternalPluginInjector {
-  protected plugin: IconizePlugin;
+  protected plugin: IconHost;
 
-  constructor(plugin: IconizePlugin) {
+  constructor(plugin: IconHost) {
     this.plugin = plugin;
   }
 

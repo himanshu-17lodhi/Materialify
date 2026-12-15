@@ -1,12 +1,12 @@
 import config from '@/config';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 // import { logger } from '@/lib/logger-service';
 import style from './style';
 import svg from './svg';
 import { getSvgFromLoadedIcon, nextIdentifier } from '@/engine';
 
 const removeIconInNode = (el: HTMLElement): void => {
-  const iconNode = el.querySelector('.iconize-icon');
+  const iconNode = el.querySelector('.ic-node');
   if (!iconNode) {
     return;
   }
@@ -34,7 +34,7 @@ interface SetIconForNodeOptions {
 }
 
 const setIconForNode = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   iconName: string,
   node: HTMLElement,
   options?: SetIconForNodeOptions,
@@ -76,7 +76,7 @@ interface CreateOptions {
 }
 
 const createIconNode = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   path: string,
   iconName: string,
   options?: CreateOptions,
@@ -92,14 +92,14 @@ const createIconNode = (
     node.querySelector('.nav-file-title') ||
     node;
 
-  let iconNode: HTMLDivElement = node.querySelector('.iconize-icon');
+  let iconNode: HTMLDivElement = node.querySelector('.ic-node');
   if (iconNode) {
     iconNode.setAttribute(config.attributes.icon, iconName);
     setIconForNode(plugin, iconName, iconNode, { color: options?.color });
   } else {
     iconNode = document.createElement('div');
     iconNode.setAttribute(config.attributes.icon, iconName);
-    iconNode.classList.add('iconize-icon');
+    iconNode.classList.add('ic-node');
 
     setIconForNode(plugin, iconName, iconNode, { color: options?.color });
 
@@ -112,11 +112,11 @@ const createIconNode = (
 };
 
 const doesElementHasIconNode = (element: HTMLElement): boolean => {
-  return element.querySelector('.iconize-icon') !== null;
+  return element.querySelector('.ic-node') !== null;
 };
 
 const getIconFromElement = (element: HTMLElement): string | undefined => {
-  const iconNode = element.querySelector('.iconize-icon');
+  const iconNode = element.querySelector('.ic-node');
   const existingIcon = iconNode?.getAttribute(config.attributes.icon);
   return existingIcon;
 };
@@ -124,7 +124,7 @@ const getIconFromElement = (element: HTMLElement): string | undefined => {
 const getIconNodeFromPath = (path: string): HTMLElement | undefined => {
   return document
     .querySelector(`[data-path="${path}"]`)
-    ?.querySelector('.iconize-icon');
+    ?.querySelector('.ic-node');
 };
 
 export default {

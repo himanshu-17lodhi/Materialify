@@ -1,4 +1,4 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import dom from '@/utils/dom';
 import svg from '@/utils/svg';
 import icon from '@/lib/icon';
@@ -31,7 +31,7 @@ export default interface IconService {
   };
 }
 
-export function getApi(plugin: IconizePlugin): IconService {
+export function getApi(plugin: IconHost): IconService {
   return {
     getEventEmitter: () => plugin.getEventEmitter(),
     getIconByName: (iconNameWithPrefix: string) =>

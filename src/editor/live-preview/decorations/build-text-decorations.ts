@@ -1,12 +1,9 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { Decoration, EditorView } from '@codemirror/view';
 import { editorLivePreviewField } from 'obsidian';
 import { IconInTextWidget } from '@/editor/live-preview/widgets';
 
-export const buildTextDecorations = (
-  view: EditorView,
-  plugin: IconizePlugin,
-) => {
+export const buildTextDecorations = (view: EditorView, plugin: IconHost) => {
   const ranges: [iconId: string, from: number, to: number][] = [];
   const iconInfo = view.state.field(plugin.positionField);
   for (const { from, to } of view.visibleRanges) {

@@ -1,6 +1,6 @@
 import customRule from '@/lib/customRule';
 import style from '@/utils/style';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { getFileItemTitleEl } from '@/util';
 import svg from '@/utils/svg';
 
@@ -9,7 +9,7 @@ import svg from '@/utils/svg';
  * or in a custom rule involved.
  * @param plugin Instance of the IconizePlugin.
  */
-const refreshStyleOfIcons = async (plugin: IconizePlugin): Promise<void> => {
+const refreshStyleOfIcons = async (plugin: IconHost): Promise<void> => {
   // Refreshes the icon style for all normally added icons.
   style.refreshIconNodes(plugin);
 
@@ -19,7 +19,7 @@ const refreshStyleOfIcons = async (plugin: IconizePlugin): Promise<void> => {
     const fileItems = await customRule.getFileItems(plugin, rule);
     for (const fileItem of fileItems) {
       const titleEl = getFileItemTitleEl(fileItem);
-      const iconNode = titleEl.querySelector('.iconize-icon') as HTMLElement;
+      const iconNode = titleEl.querySelector('.ic-node') as HTMLElement;
       let iconContent = iconNode.innerHTML;
 
       iconContent = style.applyAll(plugin, iconContent, iconNode);

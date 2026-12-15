@@ -1,4 +1,4 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { CustomRule } from '@/settings/data';
 import config from '@/config';
 import doesMatchFileType from '../matching/doesMatchFileType';
@@ -7,7 +7,7 @@ import dom from '@/utils/dom';
 import { IconCache } from '@/lib/icon-cache';
 
 export default async function removeFromAllFiles(
-  plugin: IconizePlugin,
+  plugin: IconHost,
   rule: CustomRule,
 ): Promise<void> {
   const nodesWithIcon = document.querySelectorAll(

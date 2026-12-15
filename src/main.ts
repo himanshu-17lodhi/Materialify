@@ -58,7 +58,7 @@ export interface FolderIconObject {
   iconColor?: string;
 }
 
-export default class IconizePlugin extends Plugin {
+export default class IconHost extends Plugin {
   private data: Record<
     string,
     boolean | string | IconFolderSettings | FolderIconObject

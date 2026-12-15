@@ -6,9 +6,9 @@ import {
   calculateHeaderSize,
   isHeader,
 } from '@/utils/text';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 
-export const createIconShortcodeRegex = (plugin: IconizePlugin): RegExp => {
+export const createIconShortcodeRegex = (plugin: IconHost): RegExp => {
   return new RegExp(
     `(${
       plugin.getSettings().iconIdentifier
@@ -19,10 +19,7 @@ export const createIconShortcodeRegex = (plugin: IconizePlugin): RegExp => {
   );
 };
 
-const createTreeWalker = (
-  plugin: IconizePlugin,
-  root: HTMLElement,
-): TreeWalker => {
+const createTreeWalker = (plugin: IconHost, root: HTMLElement): TreeWalker => {
   return document.createTreeWalker(root, NodeFilter.SHOW_ALL, {
     acceptNode: function (node) {
       if (node.nodeName === 'CODE') {
@@ -71,7 +68,7 @@ const checkForTextNodes = (
 };
 
 export const processIconInTextMarkdown = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   element: HTMLElement,
 ) => {
   // Ignore if codeblock

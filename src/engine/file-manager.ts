@@ -1,6 +1,6 @@
 import config from '@/config';
 import { logger } from '@/lib/logger-service';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { Notice } from 'obsidian';
 import { generateIcon, getNormalizedName } from './util';
 import JSZip from 'jszip';
@@ -9,7 +9,7 @@ import { Icon } from '.';
 import { IconPack } from './icon-pack';
 
 export class FileManager {
-  constructor(private plugin: IconizePlugin) {}
+  constructor(private plugin: IconHost) {}
 
   // TODO: Maybe remove `path` and combine with `dir` param.
   public async createFile(

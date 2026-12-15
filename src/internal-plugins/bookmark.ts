@@ -4,7 +4,7 @@ import InternalPluginInjector from '@/types/internal-plugin-injector';
 import { BookmarkItem, BookmarkItemValue } from '@/types/obsidian';
 import dom from '@/utils/dom';
 import icon from '@/lib/icon';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import config from '@/config';
 import {
   DEFAULT_FILE_DARK_ICON,
@@ -22,7 +22,7 @@ interface BookmarksLeaf extends WorkspaceLeaf {
 }
 
 export default class BookmarkInternalPlugin extends InternalPluginInjector {
-  constructor(plugin: IconizePlugin) {
+  constructor(plugin: IconHost) {
     super(plugin);
   }
 

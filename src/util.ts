@@ -1,6 +1,6 @@
 import { FileItem, FileWithLeaf } from './types/obsidian';
 import { getSvgFromLoadedIcon, nextIdentifier } from './engine/util';
-import IconizePlugin from './main';
+import IconHos from './main';
 
 export const DEFAULT_FILE_ICON =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path fill="#90a4ae"d="M9 1H3.5A1.5 1.5 0 0 0 2 2.5v11A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V6L9 1zm0 1.5L12.5 6H9V2.5zm3.5 11h-9v-11h4v4h5v7z"/></svg>';
@@ -36,13 +36,7 @@ export const readFileSync = async (file: File): Promise<string> => {
   return content;
 };
 
-/**
- * Gets all the currently opened files by getting the markdown leaves and then checking
- * for the `file` property in the view. This also returns the leaf of the file.
- * @param plugin Instance of the IconizePlugin.
- * @returns An array of {@link FileWithLeaf} objects.
- */
-export const getAllOpenedFiles = (plugin: IconizePlugin): FileWithLeaf[] => {
+export const getAllOpenedFiles = (plugin: IconHos): FileWithLeaf[] => {
   return plugin.app.workspace
     .getLeavesOfType('markdown')
     .reduce<FileWithLeaf[]>((prev, curr) => {
@@ -72,14 +66,8 @@ export const getFileItemInnerTitleEl = (fileItem: FileItem): HTMLElement => {
   return fileItem.titleInnerEl ?? fileItem.innerEl;
 };
 
-/**
- * A utility function which will add the icon to the icon pack and then extract the icon
- * to the icon pack.
- * @param plugin IconizePlugin that will be used for extracting the icon.
- * @param iconNameWithPrefix String that will be used to add the icon to the icon pack.
- */
 export const saveIconToIconPack = (
-  plugin: IconizePlugin,
+  plugin: IconHos,
   iconNameWithPrefix: string,
 ): void => {
   const iconNextIdentifier = nextIdentifier(iconNameWithPrefix);
@@ -96,14 +84,8 @@ export const saveIconToIconPack = (
   plugin.getIconPackManager().extractIcon(icon, possibleIcon);
 };
 
-/**
- * A utility function which will remove the icon from the icon pack by removing the icon
- * file from the icon pack directory.
- * @param plugin IconizePlugin that will be used for removing the icon.
- * @param iconNameWithPrefix String that will be used to remove the icon from the icon pack.
- */
 export const removeIconFromIconPack = (
-  plugin: IconizePlugin,
+  plugin: IconHos,
   iconNameWithPrefix: string,
 ): void => {
   const identifier = nextIdentifier(iconNameWithPrefix);

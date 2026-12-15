@@ -1,4 +1,4 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { iconExists, parseIconId } from './iconId';
 
 const OPEN_SUFFIX = 'Open';
@@ -7,7 +7,7 @@ const OPEN_SUFFIX = 'Open';
  * Resolves the folder icon based on the open/closed state.
  */
 export const resolveFolderIcon = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   iconId: string,
   isOpen: boolean,
 ): string => {

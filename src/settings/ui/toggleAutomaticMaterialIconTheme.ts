@@ -1,12 +1,12 @@
 import { Setting } from 'obsidian';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import * as materialIconTheme from '@/materialifyIcons';
 
 export default class ToggleAutomaticMaterialIconTheme {
-  private plugin: IconizePlugin;
+  private plugin: IconHost;
   private containerEl: HTMLElement;
 
-  constructor(plugin: IconizePlugin, containerEl: HTMLElement) {
+  constructor(plugin: IconHost, containerEl: HTMLElement) {
     this.plugin = plugin;
     this.containerEl = containerEl;
   }

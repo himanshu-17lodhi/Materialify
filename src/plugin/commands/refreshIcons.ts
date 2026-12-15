@@ -1,7 +1,7 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import * as materialIconTheme from '@/materialifyIcons';
 
-export function register(plugin: IconizePlugin): void {
+export function register(plugin: IconHost): void {
   plugin.addCommand({
     id: 'refresh-automatic-icons',
     name: 'Refresh automatic Material icons',

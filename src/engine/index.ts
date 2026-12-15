@@ -1,6 +1,6 @@
 import config from '@/config';
 import { Notice } from 'obsidian';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { FileManager } from './file-manager';
 import { IconPack } from './icon-pack';
 import { readZipFile } from '@/zip-util';
@@ -32,7 +32,7 @@ export class IconPackManager {
   private preloadedIcons: Icon[];
 
   constructor(
-    private plugin: IconizePlugin,
+    private plugin: IconHost,
     path: string,
   ) {
     this.setPath(path);

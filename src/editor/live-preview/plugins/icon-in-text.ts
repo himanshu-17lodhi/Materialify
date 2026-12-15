@@ -1,4 +1,4 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import {
   Decoration,
   DecorationSet,
@@ -8,11 +8,11 @@ import {
 } from '@codemirror/view';
 import { buildTextDecorations } from '@/editor/live-preview/decorations';
 
-export const buildIconInTextPlugin = (plugin: IconizePlugin) => {
+export const buildIconInTextPlugin = (plugin: IconHost) => {
   return ViewPlugin.fromClass(
     class IconPlugin {
       decorations: DecorationSet;
-      plugin: IconizePlugin;
+      plugin: IconHost;
 
       constructor(view: EditorView) {
         this.plugin = plugin;

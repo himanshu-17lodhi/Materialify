@@ -8,15 +8,12 @@ import {
 } from 'obsidian';
 import icon from '@/lib/icon';
 import { saveIconToIconPack } from '@/util';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 
-/**
- * Editor suggest provider for inserting icons using colon shortcode syntax in notes.
- */
 export default class SuggestionIcon extends EditorSuggest<string> {
   constructor(
     app: App,
-    public plugin: IconizePlugin,
+    public plugin: IconHost,
   ) {
     super(app);
   }

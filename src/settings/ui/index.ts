@@ -1,5 +1,5 @@
 import { App, PluginSettingTab } from 'obsidian';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import CustomIconPackSetting from './customIconPack';
 import CustomIconRuleSetting from './customIconRule';
 import ExtraMarginSetting from './extraMargin';
@@ -20,9 +20,9 @@ import UseInternalPlugins from './useInternalPlugins';
 import ToggleAutomaticMaterialIconTheme from './toggleAutomaticMaterialIconTheme';
 
 export default class IconFolderSettings extends PluginSettingTab {
-  private plugin: IconizePlugin;
+  private plugin: IconHost;
 
-  constructor(app: App, plugin: IconizePlugin) {
+  constructor(app: App, plugin: IconHost) {
     super(app, plugin);
 
     this.plugin = plugin;

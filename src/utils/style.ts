@@ -2,7 +2,7 @@
 // only include utility functions for setting styles for nodes or icons. The only
 // dependency is the `svg` library.
 
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { getFileItemTitleEl } from '@/util';
 import svg from './svg';
 
@@ -24,17 +24,8 @@ const setMargin = (el: HTMLElement, margin: Margin): HTMLElement => {
   return el;
 };
 
-/**
- * Applies all stylings to the specified svg icon string and applies styling to the node
- * (container). The styling to the specified element is only modified when
- * extra margin is defined in the settings.
- * @param plugin Instance of the IconizePlugin.
- * @param iconString SVG that will be used to apply the svg styles to.
- * @param el Node for manipulating the style.
- * @returns Icon svg string with the manipulate style attributes.
- */
 const applyAll = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   iconString: string,
   container: HTMLElement,
 ): string => {
@@ -58,16 +49,13 @@ const applyAll = (
 };
 
 /**
- * Refreshes all the styles of all the applied icons where a `.iconize-icon`
+ * Refreshes all the styles of all the applied icons where a `.ic-node`
  * class is defined. This function only modifies the styling of the node.
  * @param plugin Instance of the IconizePlugin.
  * @param applyStyles Function that is getting called when the icon node is found and
  * typically applies all the styles to the icon.
  */
-const refreshIconNodes = (
-  plugin: IconizePlugin,
-  applyStyles = applyAll,
-): void => {
+const refreshIconNodes = (plugin: IconHost, applyStyles = applyAll): void => {
   const fileExplorers = plugin.app.workspace.getLeavesOfType('file-explorer');
   for (const fileExplorer of fileExplorers) {
     Object.keys(plugin.getData()).forEach((path) => {
@@ -75,7 +63,7 @@ const refreshIconNodes = (
       if (fileItem) {
         const titleEl = getFileItemTitleEl(fileItem);
         const iconNode = titleEl.querySelector(
-          '.iconize-icon',
+          '.ic-node',
         ) as HTMLElement | null;
         if (iconNode) {
           const pathValue = plugin.getData()[path];

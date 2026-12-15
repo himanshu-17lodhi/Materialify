@@ -1,6 +1,6 @@
 import { Notice, Setting, TextComponent } from 'obsidian';
 import IconFolderSetting from './iconFolderSetting';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { readFileSync } from '@/util';
 
 export default class CustomIconsSetting extends IconFolderSetting {
@@ -11,7 +11,7 @@ export default class CustomIconsSetting extends IconFolderSetting {
   private refreshDisplay: () => void;
 
   constructor(
-    plugin: IconizePlugin,
+    plugin: IconHost,
     containerEl: HTMLElement,
     refreshDisplay: () => void,
   ) {

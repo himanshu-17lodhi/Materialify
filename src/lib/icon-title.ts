@@ -1,4 +1,4 @@
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import config from '@/config';
 import svg from '@/utils/svg';
 import { IconInTitlePosition } from '@/settings/data';
@@ -20,7 +20,7 @@ interface Options {
  * @param options Styling options.
  */
 const add = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   inlineTitleEl: HTMLElement,
   svgElement: string,
   options?: Options,

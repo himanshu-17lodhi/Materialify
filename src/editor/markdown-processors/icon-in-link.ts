@@ -7,11 +7,11 @@ import {
   HTMLHeader,
   isHeader,
 } from '@/utils/text';
-import IconizePlugin from '@/main';
+import IconHost from '@/main';
 import { MarkdownPostProcessorContext } from 'obsidian';
 
 export const processIconInLinkMarkdown = (
-  plugin: IconizePlugin,
+  plugin: IconHost,
   element: HTMLElement,
   ctx: MarkdownPostProcessorContext,
 ) => {
@@ -59,7 +59,7 @@ export const processIconInLinkMarkdown = (
         : iconValue.prefix + iconValue.name;
 
     const rootSpan = createSpan({
-      cls: 'iconize-icon-in-link',
+      cls: 'ic-link',
       attr: {
         title: iconName,
         'aria-label': iconName,
