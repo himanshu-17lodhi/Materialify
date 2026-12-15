@@ -1,11 +1,11 @@
 import { Icon } from '@/engine';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 
 import getByPath from './getByPath';
 import getIconByName from './getIconByName';
 
 export default function getIconByPath(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   path: string,
 ): Icon | string | null {
   const iconNameWithPrefix = getByPath(plugin, path);

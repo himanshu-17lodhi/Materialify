@@ -1,5 +1,5 @@
 import { getSvgFromLoadedIcon, nextIdentifier } from '@/engine';
-import type IconHost from '@/main';
+import type IconizePlugin from '@/main';
 
 import { MATERIAL_ICON_PACK_PREFIX } from './constants';
 import { materialCanonicalFolderIconNames } from './canonical-folder-icon-names';
@@ -45,7 +45,7 @@ export const parseIconId = (iconId: string): ParsedIconId | undefined => {
  * @param plugin Plugin instance.
  * @param iconId Icon identifier to check.
  */
-export const iconExists = (plugin: IconHost, iconId: string): boolean => {
+export const iconExists = (plugin: IconizePlugin, iconId: string): boolean => {
   const parsed = parseIconId(iconId);
   if (!parsed) {
     return false;

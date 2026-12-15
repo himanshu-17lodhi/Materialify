@@ -5,14 +5,14 @@ import customRule from '@/lib/customRule';
 import { IconCache } from '@/lib/icon-cache';
 import iconTabs from '@/lib/icon-tabs';
 import * as materialIconTheme from '@/materialifyIcons';
-import IconHost, { FolderIconObject } from '@/main';
+import IconizePlugin, { FolderIconObject } from '@/main';
 import { getFileItemInnerTitleEl, getFileItemTitleEl } from '@/util';
 import dom from '@/utils/dom';
 
 import { requireApiVersion } from 'obsidian';
 
 export default function addAll(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   data: [string, string | FolderIconObject][],
   registeredFileExplorers: WeakSet<ExplorerView>,
   callback?: () => void,
@@ -65,7 +65,7 @@ export default function addAll(
           continue;
         }
 
-        const existingIcon = titleEl.querySelector('.ic-node');
+        const existingIcon = titleEl.querySelector('.iconize-icon');
 
         if (existingIcon) {
           existingIcon.remove();
@@ -74,7 +74,7 @@ export default function addAll(
         const iconNode = titleEl.createDiv();
 
         iconNode.setAttribute(config.attributes.icon, iconName);
-        iconNode.classList.add('ic-node');
+        iconNode.classList.add('iconize-icon');
 
         IconCache.getInstance().set(dataPath, {
           iconNameWithPrefix: iconName,

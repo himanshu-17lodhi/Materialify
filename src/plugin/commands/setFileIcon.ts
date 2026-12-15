@@ -2,10 +2,10 @@ import { EditorWithEditorComponent } from '@/types/obsidian';
 import { IconCache } from '@/lib/icon-cache';
 import iconTabs from '@/lib/icon-tabs';
 import { logger } from '@/lib/logger-service';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import IconsPickerModal from '@/ui/icons-picker-modal';
 
-export function register(plugin: IconHost): void {
+export function register(plugin: IconizePlugin): void {
   plugin.addCommand({
     id: 'materialify:set-file-icon',
     name: 'Set file icon',

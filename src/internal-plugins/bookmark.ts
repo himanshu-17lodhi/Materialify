@@ -4,7 +4,7 @@ import InternalPluginInjector from '@/types/internal-plugin-injector';
 import { BookmarkItem, BookmarkItemValue } from '@/types/obsidian';
 import dom from '@/utils/dom';
 import icon from '@/lib/icon';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import config from '@/config';
 import {
   DEFAULT_FILE_DARK_ICON,
@@ -22,7 +22,7 @@ interface BookmarksLeaf extends WorkspaceLeaf {
 }
 
 export default class BookmarkInternalPlugin extends InternalPluginInjector {
-  constructor(plugin: IconHost) {
+  constructor(plugin: IconizePlugin) {
     super(plugin);
   }
 
@@ -158,14 +158,14 @@ export default class BookmarkInternalPlugin extends InternalPluginInjector {
       !this.plugin.app.internalPlugins.getPluginById('file-explorer').enabled
     ) {
       console.info(
-        `[${config.PluginName}/Bookmarks] Skipping bookmark internal plugin registration because file-explorer is not enabled.`,
+        `[${config.PLUGIN_NAME}/Bookmarks] Skipping bookmark internal plugin registration because file-explorer is not enabled.`,
       );
       return;
     }
 
     if (!this.enabled) {
       console.info(
-        `[${config.PluginName}/Bookmarks] Skipping bookmark internal plugin registration because it's not enabled.`,
+        `[${config.PLUGIN_NAME}/Bookmarks] Skipping bookmark internal plugin registration because it's not enabled.`,
       );
       return;
     }

@@ -6,13 +6,13 @@ import {
   nextIdentifier,
 } from '@/engine/util';
 import { logger } from '@/lib/logger-service';
-import IconHost, { FolderIconObject } from '@/main';
+import IconizePlugin, { FolderIconObject } from '@/main';
 import dom from '@/utils/dom';
 
 import { Notice } from 'obsidian';
 
 export default async function checkMissingIcons(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   data: [string, string | FolderIconObject][],
 ): Promise<void> {
   const missingIcons: Set<Icon> = new Set();
@@ -94,7 +94,7 @@ export default async function checkMissingIcons(
 
   if (missingIcons.size !== 0) {
     new Notice(
-      `[${config.PluginName}] Background Check: found missing icons. Adding missing icons...`,
+      `[${config.PLUGIN_NAME}] Background Check: found missing icons. Adding missing icons...`,
       10000,
     );
   }
@@ -113,7 +113,7 @@ export default async function checkMissingIcons(
 
   if (missingIcons.size !== 0) {
     new Notice(
-      `[${config.PluginName}] Background Check: added missing icons`,
+      `[${config.PLUGIN_NAME}] Background Check: added missing icons`,
       10000,
     );
   }

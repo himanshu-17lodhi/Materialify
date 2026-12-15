@@ -1,10 +1,10 @@
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import config from '@/config';
 import svg from '@/utils/svg';
 import { IconInTitlePosition } from '@/settings/data';
 
 const getTitleIcon = (leaf: HTMLElement): HTMLElement | null => {
-  return leaf.querySelector(`.${config.Prefix}`);
+  return leaf.querySelector(`.${config.CSS_PREFIX}`);
 };
 
 interface Options {
@@ -20,7 +20,7 @@ interface Options {
  * @param options Styling options.
  */
 const add = (
-  plugin: IconHost,
+  plugin: IconizePlugin,
   inlineTitleEl: HTMLElement,
   svgElement: string,
   options?: Options,
@@ -51,7 +51,7 @@ const add = (
     titleIcon.style.marginInline = '0';
   }
 
-  titleIcon.classList.add(config.Prefix);
+  titleIcon.classList.add(config.CSS_PREFIX);
   titleIcon.innerHTML = svgElement;
 
   let wrapperElement = inlineTitleEl.parentElement;

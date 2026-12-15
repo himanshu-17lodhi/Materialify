@@ -7,7 +7,7 @@ import { IconCache } from '@/lib/icon-cache';
 import config from '@/config';
 import customRule from '@/lib/customRule';
 import { getFileItemTitleEl } from '@/util';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { resolveAutomaticIconName } from './resolver';
 import { resolveFolderIcon } from './folderIcon';
 import dom from '@/utils/dom';
@@ -78,7 +78,7 @@ const isFolderExpanded = (fileItem: FileItem): boolean => {
  * @returns True if an icon was applied, false otherwise.
  */
 export const applyAutomaticIconToFileItem = (
-  plugin: IconHost,
+  plugin: IconizePlugin,
   fileItem: FileItem,
 ): boolean => {
   const path = fileItem.file.path;
@@ -111,7 +111,7 @@ export const applyAutomaticIconToFileItem = (
 
   if (!iconName) {
     const existing = container
-      .querySelector('.ic-node')
+      .querySelector('.iconize-icon')
       ?.getAttribute(config.attributes.icon);
     if (existing?.startsWith(MATERIAL_ICON_PACK_PREFIX)) {
       dom.removeIconInNode(container);
@@ -127,7 +127,7 @@ export const applyAutomaticIconToFileItem = (
 
   // 3. Update DOM if changed
   const existingIconNode = container.querySelector(
-    '.ic-node',
+    '.iconize-icon',
   ) as HTMLElement | null;
   const existingIcon = existingIconNode?.getAttribute(config.attributes.icon);
   if (existingIcon === iconName) {
@@ -154,7 +154,7 @@ export const applyAutomaticIconToFileItem = (
  * @param fileExplorer Target file explorer view.
  */
 export const applyAutomaticIconsToExplorer = (
-  plugin: IconHost,
+  plugin: IconizePlugin,
   fileExplorer: ExplorerView,
 ): void => {
   if (!plugin.getSettings().automaticMaterialIconTheme) return;
@@ -227,7 +227,7 @@ export const applyAutomaticIconsToExplorer = (
  * @returns True if any explorer item was updated.
  */
 export const refreshPath = (
-  plugin: IconHost,
+  plugin: IconizePlugin,
   path: string,
   _file?: TAbstractFile,
 ): boolean => {

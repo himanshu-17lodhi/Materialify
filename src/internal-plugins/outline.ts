@@ -3,7 +3,7 @@ import { createIconShortcodeRegex } from '@/editor/markdown-processors';
 import svg from '@/utils/svg';
 import icon from '@/lib/icon';
 import { LoggerPrefix, logger } from '@/lib/logger-service';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { requireApiVersion, View, WorkspaceLeaf } from 'obsidian';
 
 const TREE_ITEM_CLASS = 'tree-item-self';
@@ -20,7 +20,7 @@ interface OutlineView extends View {
 }
 
 export default class OutlineInternalPlugin extends InternalPluginInjector {
-  constructor(plugin: IconHost) {
+  constructor(plugin: IconizePlugin) {
     super(plugin);
   }
 

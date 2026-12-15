@@ -1,10 +1,10 @@
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 
 export default abstract class IconFolderSetting {
-  protected plugin: IconHost;
+  protected plugin: IconizePlugin;
   protected containerEl: HTMLElement;
 
-  constructor(plugin: IconHost, containerEl: HTMLElement) {
+  constructor(plugin: IconizePlugin, containerEl: HTMLElement) {
     this.plugin = plugin;
     this.containerEl = containerEl;
   }

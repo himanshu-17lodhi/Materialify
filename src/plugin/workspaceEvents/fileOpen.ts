@@ -1,11 +1,11 @@
 import type { InlineTitleView } from '@/types/obsidian';
 import icon from '@/lib/icon';
 import titleIcon from '@/lib/icon-title';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { getAllOpenedFiles } from '@/util';
 import { calculateInlineTitleSize } from '@/utils/text';
 
-export function register(plugin: IconHost): void {
+export function register(plugin: IconizePlugin): void {
   plugin.registerEvent(
     plugin.app.workspace.on('file-open', (file) => {
       if (!plugin.getSettings().iconInTitleEnabled) {

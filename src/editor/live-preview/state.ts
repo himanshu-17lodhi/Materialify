@@ -1,3 +1,6 @@
+// TODO: Optimize the code to reduce the number of iterations and improve the
+// performance.
+
 import { syntaxTree, tokenClassNodeProp } from '@codemirror/language';
 import icon from '@/lib/icon';
 import {
@@ -8,7 +11,7 @@ import {
   RangeValue,
   StateField,
 } from '@codemirror/state';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 
 export type PositionField = StateField<RangeSet<IconPosition>>;
 
@@ -19,7 +22,7 @@ type UpdateRangeFunc = (
   remove: boolean,
 ) => void;
 
-function checkForSourceMode(plugin: IconHost): boolean {
+function checkForSourceMode(plugin: IconizePlugin): boolean {
   let isSourceMode = false;
   // Iterate over all leaves to check if any is in source mode
   plugin.app.workspace.iterateAllLeaves((leaf) => {
@@ -51,7 +54,7 @@ class IconPosition extends RangeValue {
  * Builds a position field for the editor state. This field will track the
  * positions of the icons in the document.
  **/
-export const buildPositionField = (plugin: IconHost) => {
+export const buildPositionField = (plugin: IconizePlugin) => {
   /**
    * Checks the ranges of the icons in the document. If the range is not
    * excluded, the range is added to the range set. If the range is excluded,

@@ -2,10 +2,10 @@ import { WorkspaceLeaf } from 'obsidian';
 
 import type { TabHeaderLeaf } from '@/types/obsidian';
 import iconTabs from '@/lib/icon-tabs';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { getAllOpenedFiles } from '@/util';
 
-export function register(plugin: IconHost): void {
+export function register(plugin: IconizePlugin): void {
   plugin.registerEvent(
     plugin.app.workspace.on('active-leaf-change', (leaf: WorkspaceLeaf) => {
       if (!plugin.getSettings().iconInTabsEnabled) {

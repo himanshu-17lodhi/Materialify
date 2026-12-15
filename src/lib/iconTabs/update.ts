@@ -1,8 +1,8 @@
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import dom from '@/utils/dom';
 
 export default async function update(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   iconName: string,
   iconContainer: HTMLElement,
 ) {

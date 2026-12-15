@@ -1,6 +1,6 @@
 import { logger } from '@/lib/logger-service';
 import { generateIcon, getNormalizedName } from './util';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { Icon } from '.';
 
 /**
@@ -11,7 +11,7 @@ export class IconPack {
   private prefix: string;
 
   constructor(
-    private plugin: IconHost,
+    private plugin: IconizePlugin,
     private name: string,
     private isCustom: boolean,
   ) {

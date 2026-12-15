@@ -118,4 +118,4 @@ export class ConsoleLogger implements Logger {
   }
 }
 
-export const logger: Logger = new ConsoleLogger(config.PluginName);
+export const logger: Logger = new ConsoleLogger(config.PLUGIN_NAME);

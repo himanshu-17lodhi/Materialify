@@ -1,4 +1,4 @@
-import IconHost, { FolderIconObject } from '@/main';
+import IconizePlugin, { FolderIconObject } from '@/main';
 import * as materialIconTheme from '@/materialifyIcons';
 import customRule from '../customRule';
 import { IconCache } from '../icon-cache';
@@ -10,7 +10,7 @@ interface AddOptions {
 }
 
 export default async function add(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   filePath: string,
   iconContainer: HTMLElement,
   options?: AddOptions,

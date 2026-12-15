@@ -1,11 +1,11 @@
 import { MarkdownView } from 'obsidian';
 import type { InlineTitleView } from '@/types/obsidian';
 import titleIcon from '@/lib/icon-title';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { getAllOpenedFiles } from '@/util';
 import { calculateInlineTitleSize } from '@/utils/text';
 
-export function register(plugin: IconHost): void {
+export function register(plugin: IconizePlugin): void {
   plugin.registerEvent(
     plugin.app.workspace.on('css-change', () => {
       for (const openedFile of getAllOpenedFiles(plugin)) {

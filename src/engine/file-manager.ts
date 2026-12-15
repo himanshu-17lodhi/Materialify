@@ -1,6 +1,6 @@
 import config from '@/config';
 import { logger } from '@/lib/logger-service';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { Notice } from 'obsidian';
 import { generateIcon, getNormalizedName } from './util';
 import JSZip from 'jszip';
@@ -9,7 +9,7 @@ import { Icon } from '.';
 import { IconPack } from './icon-pack';
 
 export class FileManager {
-  constructor(private plugin: IconHost) {}
+  constructor(private plugin: IconizePlugin) {}
 
   // TODO: Maybe remove `path` and combine with `dir` param.
   public async createFile(
@@ -36,7 +36,7 @@ export class FileManager {
           `Renamed old file ${normalizedFilename} to ${newFilename} due to duplication`,
         );
         new Notice(
-          `[${config.PluginName}] Renamed ${normalizedFilename} to ${newFilename} to avoid duplication.`,
+          `[${config.PLUGIN_NAME}] Renamed ${normalizedFilename} to ${newFilename} to avoid duplication.`,
           8000,
         );
       } else {
@@ -44,7 +44,7 @@ export class FileManager {
           `Could not create icons with duplicated file names (file name: ${normalizedFilename})`,
         );
         new Notice(
-          `[${config.PluginName}] Could not create duplicated icon name (${normalizedFilename})`,
+          `[${config.PLUGIN_NAME}] Could not create duplicated icon name (${normalizedFilename})`,
           8000,
         );
       }

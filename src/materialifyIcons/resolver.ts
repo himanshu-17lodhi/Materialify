@@ -1,5 +1,5 @@
 import type { TAbstractFile } from 'obsidian';
-import type IconHost from '@/main';
+import type IconizePlugin from '@/main';
 
 import { materialIconThemeManifest } from './generated';
 import { MATERIAL_ICON_PACK_PREFIX } from './constants';
@@ -22,7 +22,7 @@ const isFolder = (file: TAbstractFile): boolean => 'children' in file;
  * @returns Resolved icon identifier or default file icon.
  */
 export const resolveFileIconName = (
-  plugin: IconHost,
+  plugin: IconizePlugin,
   path: string,
 ): string | undefined => {
   const normalizedPath = normalizeLookupKey(path);
@@ -78,7 +78,7 @@ export const resolveFileIconName = (
  * @returns Resolved icon name or undefined if automatic icons are disabled.
  */
 export const resolveAutomaticIconName = (
-  plugin: IconHost,
+  plugin: IconizePlugin,
   path: string,
   file?: TAbstractFile,
   expanded = false,

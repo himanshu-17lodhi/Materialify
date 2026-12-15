@@ -5,12 +5,12 @@ import {
   HeaderToken,
 } from '@/utils/text';
 import svg from '@/utils/svg';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { WidgetType } from '@codemirror/view';
 
 export class IconInLinkWidget extends WidgetType {
   constructor(
-    private plugin: IconHost,
+    private plugin: IconizePlugin,
     private iconData: Icon | string,
     private path: string,
     private headerType: HeaderToken | null,
@@ -28,7 +28,7 @@ export class IconInLinkWidget extends WidgetType {
       this.plugin.getIconColor(this.path) ??
       this.plugin.getSettings().iconColor;
     iconNode.setAttribute('title', iconName);
-    iconNode.classList.add('ic-link');
+    iconNode.classList.add('iconize-icon-in-link');
 
     let innerHTML =
       typeof this.iconData === 'string'

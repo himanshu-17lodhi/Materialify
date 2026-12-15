@@ -10,7 +10,7 @@ import {
 } from 'obsidian';
 import IconFolderSetting from './iconFolderSetting';
 import IconsPickerModal from '@/ui/icons-picker-modal';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import {
   getAllOpenedFiles,
   getFileItemTitleEl,
@@ -32,7 +32,7 @@ export default class CustomIconRuleSetting extends IconFolderSetting {
   private refreshDisplay: () => void;
 
   constructor(
-    plugin: IconHost,
+    plugin: IconizePlugin,
     containerEl: HTMLElement,
     app: App,
     refreshDisplay: () => void,

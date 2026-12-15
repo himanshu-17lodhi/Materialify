@@ -1,10 +1,10 @@
-import IconHost, { FolderIconObject } from '@/main';
+import IconizePlugin, { FolderIconObject } from '@/main';
 
 interface IconWithPath {
   path: string;
   icon: string;
 }
-export default function getAllWithPath(plugin: IconHost): IconWithPath[] {
+export default function getAllWithPath(plugin: IconizePlugin): IconWithPath[] {
   const result: IconWithPath[] = [];
 
   Object.entries(plugin.getData()).forEach(([path, value]) => {

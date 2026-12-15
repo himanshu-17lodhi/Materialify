@@ -1,8 +1,8 @@
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import * as refreshIcons from './refreshIcons';
 import * as setFileIcon from './setFileIcon';
 
-export function registerCommands(plugin: IconHost): void {
+export function registerCommands(plugin: IconizePlugin): void {
   refreshIcons.register(plugin);
   setFileIcon.register(plugin);
 }

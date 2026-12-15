@@ -1,6 +1,6 @@
-import IconService from './lib/service';
-import IconHost from './main';
+import IconizeAPI from './lib/api';
+import IconizePlugin from './main';
 
-export function getApi(plugin: IconHost): IconService | undefined {
+export function getApi(plugin: IconizePlugin): IconizeAPI | undefined {
   return plugin.app.plugins.plugins['obsidian-icon-folder']?.api;
 }

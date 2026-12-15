@@ -1,4 +1,4 @@
-import IconService from '@/lib/service';
+import IconizeAPI from '@/lib/api';
 import {
   Editor,
   TAbstractFile,
@@ -57,7 +57,7 @@ declare module 'obsidian' {
       enabledPlugins: Set<string>;
       plugins: {
         ['obsidian-icon-folder']?: {
-          api: IconService;
+          api: IconizeAPI;
         };
       };
     };

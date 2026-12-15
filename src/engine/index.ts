@@ -1,6 +1,6 @@
 import config from '@/config';
 import { Notice } from 'obsidian';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { FileManager } from './file-manager';
 import { IconPack } from './icon-pack';
 import { readZipFile } from '@/zip-util';
@@ -32,7 +32,7 @@ export class IconPackManager {
   private preloadedIcons: Icon[];
 
   constructor(
-    private plugin: IconHost,
+    private plugin: IconizePlugin,
     path: string,
   ) {
     this.setPath(path);
@@ -348,7 +348,7 @@ export class IconPackManager {
     if (newPath === 'plugins/obsidian-icon-folder/icons') {
       newPath = '.obsidian/plugins/obsidian-icon-folder/icons';
       new Notice(
-        `[${config.PluginName}] Due to a change in version v1.2.2, the icon pack folder changed. Please change it in the settings to not be directly in /plugins.`,
+        `[${config.PLUGIN_NAME}] Due to a change in version v1.2.2, the icon pack folder changed. Please change it in the settings to not be directly in /plugins.`,
         8000,
       );
     }

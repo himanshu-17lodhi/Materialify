@@ -1,56 +1,52 @@
-name: Release Obsidian Plugin
+name: Release
 
 on:
-  push:
-    tags:
-      - '*'
-
-permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  release:
+    types:
+      - published
 
 jobs:
-  build-and-release:
+  build:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: 20
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
-      - name: Build plugin
-        run: npm run build
+      - name: Run lint
+        run: pnpm lint
 
-      - name: Package materialify folder
-        run: |
-          mkdir -p release-pkg/materialify
-          cp main.js manifest.json styles.css release-pkg/materialify/
-          cd release-pkg && zip -r ../materialify.zip materialify
+      - name: Run typecheck
+        run: pnpm typecheck
 
-      - name: Attest build provenance
-        uses: actions/attest-build-provenance@v2
-        with:
-          subject-path: |
-            main.js
-            manifest.json
-            styles.css
-            materialify.zip
+      - name: Run tests
+        run: pnpm test:run
 
-      - name: Create GitHub Release
+      - name: Run build
+        run: pnpm build
+
+      - name: Package release
+        run: pnpm release
+
+      - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
-          draft: true
-          generate_release_notes: true
-          files: |
-            main.js
-            manifest.json
-            styles.css
-            materialify.zip
+          files: Materialify.zip
+          fail_on_unmatched_files: true

@@ -8,7 +8,7 @@ export default class IconIdentifierSetting extends IconFolderSetting {
     const setting = new Setting(this.containerEl)
       .setName('Icon identifier')
       .setDesc('Change the icon identifier used in notes.')
-      .setClass('ic-setting');
+      .setClass('iconize-setting');
 
     setting.addText((text) => {
       this.textComp = text;

@@ -1,4 +1,4 @@
-import type IconHost from '@/main';
+import type IconizePlugin from '@/main';
 
 import { IconPack } from '@/engine/icon-pack';
 import type { Icon } from '@/engine/icon-pack';
@@ -17,7 +17,7 @@ import {
  *
  * @param plugin Plugin instance.
  */
-export const createMaterialIconPack = (plugin: IconHost): IconPack => {
+export const createMaterialIconPack = (plugin: IconizePlugin): IconPack => {
   const iconPack = new IconPack(plugin, MATERIAL_ICON_PACK_NAME, true);
   const icons = Object.entries(materialIconThemeSvgByName).reduce<Icon[]>(
     (result, [iconName, svgContent]) => {

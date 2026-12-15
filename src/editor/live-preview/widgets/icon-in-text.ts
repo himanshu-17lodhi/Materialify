@@ -5,7 +5,7 @@ import {
   calculateFontTextSize,
   calculateHeaderSize,
 } from '@/utils/text';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { EditorView, WidgetType } from '@codemirror/view';
 
 export class IconInTextWidget extends WidgetType {
@@ -13,7 +13,7 @@ export class IconInTextWidget extends WidgetType {
   private end = -1;
 
   constructor(
-    public plugin: IconHost,
+    public plugin: IconizePlugin,
     public id: string,
   ) {
     super();

@@ -1,5 +1,5 @@
 import { App, Modal, ColorComponent, ButtonComponent, Notice } from 'obsidian';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import svg from '@/utils/svg';
 import dom from '@/utils/dom';
 
@@ -19,13 +19,13 @@ const PREDEFINED_COLORS = [
 ];
 
 export default class ChangeColorModal extends Modal {
-  private plugin: IconHost;
+  private plugin: IconizePlugin;
   private path: string;
 
   private usedColor?: string;
   private colorButtons: HTMLButtonElement[] = [];
 
-  constructor(app: App, plugin: IconHost, path: string) {
+  constructor(app: App, plugin: IconizePlugin, path: string) {
     super(app);
     this.plugin = plugin;
     this.path = path;

@@ -1,11 +1,11 @@
 import type { FolderIconObject } from '@/main';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 
 import customRule from '@/lib/customRule';
 import * as materialIconTheme from '@/materialifyIcons';
 
 export default function getByPath(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   path: string,
 ): string | undefined {
   if (path === 'settings') {

@@ -6,7 +6,7 @@
  */
 
 import { FileItem } from '@/types/obsidian';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { CustomRule } from '@/settings/data';
 import isApplicable from '../matching/isApplicable';
 
@@ -18,7 +18,7 @@ import isApplicable from '../matching/isApplicable';
  */
 
 export default async function getFileItems(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   rule: CustomRule,
 ): Promise<FileItem[]> {
   const result: FileItem[] = [];

@@ -1,9 +1,9 @@
 import { TabHeaderLeaf } from '@/types/obsidian';
-import IconHost from '@/main';
+import IconizePlugin from '@/main';
 import { getAllOpenedFiles } from '@/util';
 
 export default function getTabLeavesOfFilePath(
-  plugin: IconHost,
+  plugin: IconizePlugin,
   path: string,
 ): TabHeaderLeaf[] {
   const openedFiles = getAllOpenedFiles(plugin);
