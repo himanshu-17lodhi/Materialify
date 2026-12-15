@@ -1,6 +1,6 @@
 {
   "name": "materialify",
-  "version": "0.1.0",
+  "version": "V.12.26",
   "description": "Material-style icon customization plugin for Obsidian.",
   "main": "lib/index.js",
   "type": "module",
