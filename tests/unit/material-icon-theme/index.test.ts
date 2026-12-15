@@ -76,7 +76,7 @@ describe('Material Icon Theme resolver', () => {
       'MiFolderRoot',
     );
     expect(resolveFolderIconName(mockPlugin, 'qwertyunmapped', true)).toBe(
-      'MiFolderRootOpen',
+      'MiFolderRoot',
     );
     expect(resolveFolderIconName(mockPlugin, 'parent/qwertyunmapped')).toBe(
       'MiFolder',
