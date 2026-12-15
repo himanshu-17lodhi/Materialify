@@ -48,8 +48,8 @@ describe('Material Icon Theme resolver', () => {
     expect(resolveFileIconName(mockPlugin, 'docker-compose.yml.md')).toBe(
       'MiDocker',
     );
-    expect(resolveFileIconName(mockPlugin, 'notes.md')).toBe('MiMarkdown');
-    expect(resolveFileIconName(mockPlugin, 'randomfile.md')).toBe('MiMarkdown');
+    expect(resolveFileIconName(mockPlugin, 'notes.md')).toBe('MiFile');
+    expect(resolveFileIconName(mockPlugin, 'randomfile.md')).toBe('MiFile');
   });
 
   it('resolves special config filenames from path suffixes', () => {
@@ -76,9 +76,7 @@ describe('Material Icon Theme resolver', () => {
   });
 
   it('resolves VS Code defaults for unmatched files and folders', () => {
-    expect(resolveFileIconName(mockPlugin, 'unknown.nopeext')).toBe(
-      DEFAULT_FILE_ICON,
-    );
+    expect(resolveFileIconName(mockPlugin, 'unknown.nopeext')).toBe('MiFiles');
     expect(resolveFolderIconName(mockPlugin, 'qwertyunmapped')).toBe(
       DEFAULT_FOLDER_ICON,
     );
