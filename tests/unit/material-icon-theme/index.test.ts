@@ -72,7 +72,7 @@ describe('Material Icon Theme resolver', () => {
   });
 
   it('resolves VS Code defaults for unmatched files and folders', () => {
-    expect(resolveFileIconName(mockPlugin, 'unknown.nopeext')).toBe('MiFiles');
+    expect(resolveFileIconName(mockPlugin, 'unknown.nopeext')).toBe('MiFile');
     expect(resolveFolderIconName(mockPlugin, 'qwertyunmapped')).toBe(
       DEFAULT_FOLDER_ICON,
     );
