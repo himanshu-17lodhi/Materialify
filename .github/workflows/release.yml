@@ -43,13 +43,16 @@ jobs:
       - name: Run build
         run: pnpm build
 
+      - name: Package materialify folder
+        run: |
+          mkdir -p dist/materialify
+          cp dist/main.js dist/manifest.json dist/styles.css dist/materialify/
+          cd dist && zip -r materialify.zip materialify/
+
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           draft: true
           generate_release_notes: true
           fail_on_unmatched_files: true
-          files: |
-            dist/main.js
-            dist/manifest.json
-            dist/styles.css
+          files: dist/materialify.zip
