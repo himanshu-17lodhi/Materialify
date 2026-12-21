@@ -4,6 +4,9 @@ import {
   resolveFolderIcon,
   resolveFolderIconName,
 } from '@/materialifyIcons/index';
+import { vi } from 'vitest';
+
+vi.mock('obsidian', () => ({}));
 
 const emptyIcons: any[] = [];
 const mockPlugin = {

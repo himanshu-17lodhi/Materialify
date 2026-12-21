@@ -1,6 +1,4 @@
-// Generated from icon-names.txt (uploaded canonical list).
-// Do not edit manually.
-export const materialCanonicalFolderIconNames = new Set<string>([
+export const FolderIconNames = new Set<string>([
   'FolderAdmin',
   'FolderAdminOpen',
   'FolderAndroid',

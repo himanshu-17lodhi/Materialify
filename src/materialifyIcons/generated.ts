@@ -3,7 +3,7 @@
 // Source package: materialifyIcons34.0
 // Generated at: 2026-05-17T05:32:44.096Z
 
-export interface MaterialIconThemeManifest {
+export interface IconManifest {
   file?: string;
   folder?: string;
   folderExpanded?: string;
@@ -18,7 +18,7 @@ export interface MaterialIconThemeManifest {
   languageIds: Record<string, string>;
 }
 
-export const materialIconThemeManifest: MaterialIconThemeManifest = {
+export const iconManifest: IconManifest = {
   file: 'file',
   folder: 'folder',
   folderExpanded: 'folder-open',

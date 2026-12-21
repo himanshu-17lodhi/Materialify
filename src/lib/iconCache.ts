@@ -6,7 +6,7 @@ interface CacheResult {
 }
 
 /**
- * Singleton cache for storing resolved icon lookup results by path.
+ * Singleton cache for storing resolved icon lookup results by path
  */
 export class IconCache {
   private static instance: IconCache = new IconCache();

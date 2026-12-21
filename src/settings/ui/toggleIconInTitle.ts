@@ -2,7 +2,7 @@ import { DropdownComponent, MarkdownView, Setting } from 'obsidian';
 import { calculateInlineTitleSize } from '@/utils/text';
 import IconFolderSetting from './iconFolderSetting';
 import icon from '@/lib/icon';
-import titleIcon from '@/lib/icon-title';
+import titleIcon from '@/lib/iconTitle';
 import { InlineTitleView } from '@/types/obsidian';
 import { IconInTitlePosition } from '@/settings/data';
 

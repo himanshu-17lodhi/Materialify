@@ -3,7 +3,7 @@ import {
   MATERIAL_DEFAULT_ICON_IDS,
   MATERIAL_ICON_PACK_PREFIX,
 } from './constants';
-import { IconCache } from '@/lib/icon-cache';
+import { IconCache } from '@/lib/iconCache';
 import config from '@/config';
 import customRule from '@/lib/customRule';
 import { getFileItemTitleEl } from '@/util';
@@ -13,9 +13,7 @@ import { resolveFolderIcon } from './folderIcon';
 import dom from '@/utils/dom';
 import { TAbstractFile } from 'obsidian';
 
-const getFileItemPathFromElement = (
-  element: HTMLElement,
-): string | undefined => {
+const getItemPath = (element: HTMLElement): string | undefined => {
   const directPath = element.getAttribute('data-path');
   if (directPath) return directPath;
 
@@ -185,7 +183,7 @@ export const applyAutomaticIconsToExplorer = (
 
       for (const m of mutations) {
         const target = m.target as HTMLElement;
-        const path = getFileItemPathFromElement(target);
+        const path = getItemPath(target);
         if (!path) continue;
         changedElementsByPath.set(path, getRelevantFileItemElement(target));
       }

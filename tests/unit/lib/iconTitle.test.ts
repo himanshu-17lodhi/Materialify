@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import titleIcon from '@/lib/icon-title';
+import titleIcon from '@/lib/iconTitle';
 import config from '@/config';
 import svg from '@/utils/svg';
 

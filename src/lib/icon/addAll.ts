@@ -2,8 +2,8 @@ import type { ExplorerView, TabHeaderLeaf } from '@/types/obsidian';
 
 import config from '@/config';
 import customRule from '@/lib/customRule';
-import { IconCache } from '@/lib/icon-cache';
-import iconTabs from '@/lib/icon-tabs';
+import { IconCache } from '@/lib/iconCache';
+import iconTabs from '@/lib/iconTabs';
 import * as materialIconTheme from '@/materialifyIcons';
 import IconizePlugin, { FolderIconObject } from '@/main';
 import { getFileItemInnerTitleEl, getFileItemTitleEl } from '@/util';

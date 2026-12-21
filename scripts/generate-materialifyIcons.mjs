@@ -90,7 +90,7 @@ const generated = `/* eslint-disable */
 // Source package: ${sourcePackage.name}@${sourcePackage.version}
 // Generated at: ${generatedAt}
 
-export interface MaterialIconThemeManifest {
+export interface IconManifest {
   file?: string;
   folder?: string;
   folderExpanded?: string;
@@ -105,7 +105,7 @@ export interface MaterialIconThemeManifest {
   languageIds: Record<string, string>;
 }
 
-export const materialIconThemeManifest: MaterialIconThemeManifest = ${JSON.stringify(
+export const iconManifest: IconManifest = ${JSON.stringify(
   {
     file: manifest.file,
     folder: manifest.folder,

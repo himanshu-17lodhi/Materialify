@@ -1,10 +1,7 @@
 import type IconizePlugin from '@/main';
 import { getNormalizedName } from '@/engine';
 
-import {
-  materialIconThemeManifest,
-  materialIconThemeSvgByName,
-} from './generated';
+import { iconManifest, materialIconThemeSvgByName } from './generated';
 
 import { MATERIAL_ICON_PACK_PREFIX } from './constants';
 import { stripSvgExtension } from './path';
@@ -38,15 +35,11 @@ const getFileExtensionCandidates = (fileName: string): string[] => {
   }
   return candidates;
 };
-const fileExtensions = normalizeRecord(
-  materialIconThemeManifest.fileExtensions,
-);
-const fileNames = normalizeRecord(materialIconThemeManifest.fileNames);
-const folderNames = normalizeRecord(materialIconThemeManifest.folderNames);
-const rootFolderNames = normalizeRecord(
-  materialIconThemeManifest.rootFolderNames,
-);
-const languageIds = normalizeRecord(materialIconThemeManifest.languageIds);
+const fileExtensions = normalizeRecord(iconManifest.fileExtensions);
+const fileNames = normalizeRecord(iconManifest.fileNames);
+const folderNames = normalizeRecord(iconManifest.folderNames);
+const rootFolderNames = normalizeRecord(iconManifest.rootFolderNames);
+const languageIds = normalizeRecord(iconManifest.languageIds);
 
 /**
  * Tries to find a resolved icon name in any of the loaded icon packs.
@@ -82,22 +75,9 @@ export const toIconizeIconName = (
   return undefined;
 };
 
-/**
- * Normalizes a file or folder path for lookup.
- *
- * @param key Path key to normalize.
- */
 export const normalizeLookupKey = (key: string): string =>
   key.toLowerCase().replace(/\\/g, '/');
 
-/**
- * Resolves an icon name from file name or extension mappings in the manifest.
- *
- * @param plugin Plugin instance.
- * @param normalizedPath Normalized vault path.
- * @param fileName File name with extension.
- * @returns Resolved icon identifier, or undefined if no mapping matches.
- */
 export const resolveMappedFileIconName = (
   plugin: IconizePlugin,
   normalizedPath: string,
@@ -125,10 +105,7 @@ export const resolveMappedFileIconName = (
 };
 
 /**
- * Infers a language icon identifier for an extension based on manifest language mappings.
- *
- * @param plugin Plugin instance.
- * @param extension File extension to match.
+ * Infers a language icon identifier for an extension
  */
 export const resolveInferredLanguageIconForExtension = (
   plugin: IconizePlugin,
@@ -178,10 +155,6 @@ export const resolveInferredLanguageIconForExtension = (
 
 /**
  * Resolves the folder icon name based on path name mappings and open/closed state.
- *
- * @param plugin Plugin instance.
- * @param path Vault path of the folder.
- * @param expanded Whether the folder is expanded.
  */
 export const resolveFolderIconName = (
   plugin: IconizePlugin,
@@ -205,10 +178,8 @@ export const resolveFolderIconName = (
 
   if (!icon) {
     const defaultFolder = isRoot
-      ? (materialIconThemeManifest.rootFolder ??
-        materialIconThemeManifest.folder ??
-        'folder')
-      : (materialIconThemeManifest.folder ?? 'folder');
+      ? (iconManifest.rootFolder ?? iconManifest.folder ?? 'folder')
+      : (iconManifest.folder ?? 'folder');
     icon = toIconizeIconName(plugin, defaultFolder);
   }
 

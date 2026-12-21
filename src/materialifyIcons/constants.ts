@@ -4,8 +4,8 @@ import {
   DEFAULT_FOLDER_OPEN_ICON,
 } from '@/util';
 
-export const MATERIAL_ICON_PACK_NAME = 'material-icons';
-export const MATERIAL_DEFAULT_ICON_OVERRIDES: Record<string, string> = {
+export const iconPackName = 'material-icons';
+export const defaultOverrides: Record<string, string> = {
   file: DEFAULT_FILE_ICON,
   folder: DEFAULT_FOLDER_ICON,
   'folder-open': DEFAULT_FOLDER_OPEN_ICON,

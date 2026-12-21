@@ -1,7 +1,7 @@
 import IconizePlugin, { FolderIconObject } from '@/main';
 import * as materialIconTheme from '@/materialifyIcons';
 import customRule from '../customRule';
-import { IconCache } from '../icon-cache';
+import { IconCache } from '../iconCache';
 import dom from '@/utils/dom';
 
 interface AddOptions {

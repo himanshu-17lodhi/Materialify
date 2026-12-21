@@ -2,7 +2,7 @@ import { getSvgFromLoadedIcon, nextIdentifier } from '@/engine';
 import type IconizePlugin from '@/main';
 
 import { MATERIAL_ICON_PACK_PREFIX } from './constants';
-import { materialCanonicalFolderIconNames } from './canonical-folder-icon-names';
+import { FolderIconNames } from './folderNames';
 import { stripSvgExtension } from './path';
 
 const normalizeIconId = (iconId: string): string =>
@@ -15,10 +15,10 @@ interface ParsedIconId {
 }
 
 /**
- * Parses an icon identifier into its normalized string, prefix, and name components.
+ * Parses an icon identifier into its normalized string, prefix, and name components
  *
- * @param iconId Raw icon identifier.
- * @returns Object with parsed components, or undefined if invalid.
+ * @param iconId Raw icon identifier
+ * @returns Object with parsed components, or undefined if invalid
  */
 export const parseIconId = (iconId: string): ParsedIconId | undefined => {
   if (!iconId || iconId.includes('<svg')) {
@@ -40,10 +40,10 @@ export const parseIconId = (iconId: string): ParsedIconId | undefined => {
 };
 
 /**
- * Checks whether an icon exists in loaded packs or canonical icon definitions.
+ * Checks whether an icon exists in loaded packs or canonical icon definitions
  *
- * @param plugin Plugin instance.
- * @param iconId Icon identifier to check.
+ * @param plugin Plugin instance
+ * @param iconId Icon identifier to check
  */
 export const iconExists = (plugin: IconizePlugin, iconId: string): boolean => {
   const parsed = parseIconId(iconId);
@@ -53,7 +53,7 @@ export const iconExists = (plugin: IconizePlugin, iconId: string): boolean => {
 
   if (
     parsed.prefix.toLowerCase() === MATERIAL_ICON_PACK_PREFIX.toLowerCase() &&
-    materialCanonicalFolderIconNames.has(parsed.name)
+    FolderIconNames.has(parsed.name)
   ) {
     return true;
   }

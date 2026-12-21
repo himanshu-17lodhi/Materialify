@@ -1,7 +1,7 @@
 import type { TAbstractFile } from 'obsidian';
 import type IconizePlugin from '@/main';
 
-import { materialIconThemeManifest } from './generated';
+import { iconManifest } from './generated';
 import { MATERIAL_ICON_PACK_PREFIX } from './constants';
 
 import {
@@ -64,18 +64,12 @@ export const resolveFileIconName = (
   );
   if (regularIcon) return regularIcon;
 
-  const defaultFile = materialIconThemeManifest.file ?? 'file';
+  const defaultFile = iconManifest.file ?? 'file';
   return toIconizeIconName(plugin, defaultFile) ?? 'Mifile';
 };
 
 /**
- * Resolves an automatic icon name for a file or folder item.
- *
- * @param plugin Plugin instance.
- * @param path Path of the item.
- * @param file Abstract file instance if available.
- * @param expanded Whether a folder item is currently expanded.
- * @returns Resolved icon name or undefined if automatic icons are disabled.
+ * Resolves an automatic icon name for a file or folder item
  */
 export const resolveAutomaticIconName = (
   plugin: IconizePlugin,
@@ -91,10 +85,6 @@ export const resolveAutomaticIconName = (
     : resolveFileIconName(plugin, path);
 };
 
-/**
- * Checks whether an icon name belongs to the Material icon theme pack.
- *
- * @param name Icon identifier to check.
- */
+// Checks whether an icon name belongs to the Material icon theme pack
 export const isMaterialIconName = (name?: string | null): boolean =>
   !!name && name.startsWith(MATERIAL_ICON_PACK_PREFIX);

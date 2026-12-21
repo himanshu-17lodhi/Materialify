@@ -31,7 +31,7 @@ export default defineConfig(
       },
     },
     rules: {
-      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
@@ -39,17 +39,13 @@ export default defineConfig(
           varsIgnorePattern: '^_',
         },
       ],
-      'no-restricted-imports': [
-        'warn',
-        {
-          patterns: [
-            {
-              group: ['../*'],
-              message: 'Usage of relative parent imports is not allowed.',
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': `off`,
+    },
+  },
+  {
+    files: ['tests/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
     },
   },
   {

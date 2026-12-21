@@ -11,14 +11,6 @@ interface Options {
   fontSize?: number;
 }
 
-/**
- * Inserts or updates an icon element in a note's inline title header.
- *
- * @param plugin Plugin instance.
- * @param inlineTitleEl Inline title element.
- * @param svgElement SVG string of the icon.
- * @param options Styling options.
- */
 const add = (
   plugin: IconizePlugin,
   inlineTitleEl: HTMLElement,
@@ -72,7 +64,7 @@ const add = (
     wrapperElement.classList.add(config.classes.inlineTitle);
   }
 
-  // Avoiding adding the same nodes together when changing the title.
+  // Avoiding adding the same nodes together when changing the title
   if (wrapperElement !== inlineTitleEl.parentElement) {
     inlineTitleEl.parentElement.prepend(wrapperElement);
   }
@@ -113,10 +105,6 @@ const updateStyle = (inlineTitleEl: HTMLElement, options: Options): void => {
   }
 };
 
-/**
- * Hides the title icon from the provided HTMLElement.
- * @param contentEl HTMLElement to hide the title icon from.
- */
 const hide = (inlineTitleEl: HTMLElement): void => {
   if (!inlineTitleEl.parentElement) {
     return;

@@ -19,7 +19,7 @@ import {
 } from '@/util';
 import { CustomRule } from '@/settings/data';
 import customRule from '@/lib/customRule';
-import iconTabs from '@/lib/icon-tabs';
+import iconTabs from '@/lib/iconTabs';
 import dom from '@/utils/dom';
 import svg from '@/utils/svg';
 import { TabHeaderLeaf } from '@/types/obsidian';

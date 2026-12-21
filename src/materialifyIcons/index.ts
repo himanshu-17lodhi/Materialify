@@ -1,4 +1,4 @@
-export { MATERIAL_ICON_PACK_NAME } from './constants';
+export { iconPackName } from './constants';
 
 export {
   applyAutomaticIconToFileItem,
@@ -14,7 +14,7 @@ export {
   toIconizeIconName,
 } from './lookup';
 
-export { createMaterialIconPack } from './pack';
+export { createIconPack } from './pack';
 
 export {
   resolveAutomaticIconName,

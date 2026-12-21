@@ -1,5 +1,5 @@
 import { Setting } from 'obsidian';
-import iconTabs from '@/lib/icon-tabs';
+import iconTabs from '@/lib/iconTabs';
 import { TabHeaderLeaf } from '@/types/obsidian';
 import IconFolderSetting from './iconFolderSetting';
 

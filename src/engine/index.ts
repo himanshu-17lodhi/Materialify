@@ -7,8 +7,8 @@ import { readZipFile } from '@/zip-util';
 import { logger } from '@/lib/logger-service';
 import JSZip from 'jszip';
 import { generateIcon, getNormalizedName, nextIdentifier } from './util';
-import { MATERIAL_ICON_PACK_NAME } from '@/materialifyIcons/constants';
-import { createMaterialIconPack } from '@/materialifyIcons/pack';
+import { iconPackName } from '@/materialifyIcons/constants';
+import { createIconPack } from '@/materialifyIcons/pack';
 
 export interface Icon {
   name: string;
@@ -22,7 +22,8 @@ export interface Icon {
 }
 
 /**
- * Manages loading, caching, and lifecycle operations for icon packs and preloaded icons.
+ * Manages loading, caching and lifecycle operations
+ * for icon packs and preloaded icons
  */
 export class IconPackManager {
   private path: string;
@@ -43,8 +44,8 @@ export class IconPackManager {
   }
 
   public async init(): Promise<void> {
-    if (!this.getIconPackByName(MATERIAL_ICON_PACK_NAME)) {
-      this.iconPacks.push(createMaterialIconPack(this.plugin));
+    if (!this.getIconPackByName(iconPackName)) {
+      this.iconPacks.push(createIconPack(this.plugin));
     }
 
     const loadedIconPacks = await this.plugin.app.vault.adapter.list(this.path);
@@ -52,7 +53,7 @@ export class IconPackManager {
       const fileName = loadedIconPacks.files[i];
       if (fileName.endsWith('.zip')) {
         const iconPackName = fileName.split('/').pop().split('.zip')[0];
-        if (iconPackName === MATERIAL_ICON_PACK_NAME) {
+        if (iconPackName === iconPackName) {
           continue;
         }
 
@@ -88,7 +89,7 @@ export class IconPackManager {
     // Check for custom-made icon packs.
     for (let i = 0; i < loadedIconPacks.folders.length; i++) {
       const folderName = loadedIconPacks.folders[i].split('/').pop();
-      if (folderName === MATERIAL_ICON_PACK_NAME) {
+      if (folderName === iconPackName) {
         continue;
       }
 
@@ -124,9 +125,9 @@ export class IconPackManager {
       }
     }
 
-    // Extract all files from the zip files.
+    // Extract all files from the zip files
     for (const zipFile in zipFiles) {
-      if (zipFile === MATERIAL_ICON_PACK_NAME) {
+      if (zipFile === iconPackName) {
         continue;
       }
 

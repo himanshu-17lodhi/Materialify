@@ -20,11 +20,6 @@ export const DEFAULT_FOLDER_OPEN_DARK_ICON =
 export const DEFAULT_FILE_DARK_ICON =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path fill="#90a4ae"d="M9 1H3.5A1.5 1.5 0 0 0 2 2.5v11A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V6L9 1zm0 1.5L12.5 6H9V2.5zm3.5 11h-9v-11h4v4h5v7z"/></svg>';
 
-/**
- * Tries to read the file synchronously.
- * @param file File that will be read.
- * @returns A promise that will resolve to a string which is the content of the file.
- */
 export const readFileSync = async (file: File): Promise<string> => {
   const content = await new Promise<string>((resolve) => {
     const reader = new FileReader();
@@ -36,48 +31,26 @@ export const readFileSync = async (file: File): Promise<string> => {
   return content;
 };
 
-/**
- * Gets all the currently opened files by getting the markdown leaves and then checking
- * for the `file` property in the view. This also returns the leaf of the file.
- * @param plugin Instance of the IconizePlugin.
- * @returns An array of {@link FileWithLeaf} objects.
- */
 export const getAllOpenedFiles = (plugin: IconizePlugin): FileWithLeaf[] => {
-  return plugin.app.workspace
-    .getLeavesOfType('markdown')
-    .reduce<FileWithLeaf[]>((prev, curr) => {
-      const file = curr.view.file;
-      if (file) {
-        prev.push({ ...file, leaf: curr, pinned: false });
-      }
-      return prev;
-    }, []);
+  const leaves = plugin.app.workspace.getLeavesOfType('markdown') as any[];
+
+  return leaves.reduce<FileWithLeaf[]>((prev: FileWithLeaf[], curr: any) => {
+    const file = curr.view.file;
+    if (file) {
+      prev.push({ ...file, leaf: curr, pinned: false });
+    }
+    return prev;
+  }, []);
 };
 
-/**
- * Gets the file item title element by either accessing `titleEl` or `selfEl`.
- * @param fileItem FileItem which will be used to retrieve the title element from.
- * @returns HTMLElement which is the title element.
- */
 export const getFileItemTitleEl = (fileItem: FileItem): HTMLElement => {
   return fileItem.titleEl ?? fileItem.selfEl;
 };
 
-/**
- * Gets the file item inner title element by either accessing `titleInnerEl` or `innerEl`.
- * @param fileItem FileItem which will be used to retrieve the inner title element from.
- * @returns HTMLElement which is the inner title element.
- */
 export const getFileItemInnerTitleEl = (fileItem: FileItem): HTMLElement => {
   return fileItem.titleInnerEl ?? fileItem.innerEl;
 };
 
-/**
- * A utility function which will add the icon to the icon pack and then extract the icon
- * to the icon pack.
- * @param plugin IconizePlugin that will be used for extracting the icon.
- * @param iconNameWithPrefix String that will be used to add the icon to the icon pack.
- */
 export const saveIconToIconPack = (
   plugin: IconizePlugin,
   iconNameWithPrefix: string,
@@ -96,12 +69,6 @@ export const saveIconToIconPack = (
   plugin.getIconPackManager().extractIcon(icon, possibleIcon);
 };
 
-/**
- * A utility function which will remove the icon from the icon pack by removing the icon
- * file from the icon pack directory.
- * @param plugin IconizePlugin that will be used for removing the icon.
- * @param iconNameWithPrefix String that will be used to remove the icon from the icon pack.
- */
 export const removeIconFromIconPack = (
   plugin: IconizePlugin,
   iconNameWithPrefix: string,
@@ -116,23 +83,12 @@ export const removeIconFromIconPack = (
   }
 };
 
-/**
- * A utility function which will convert a string to a hexadecimal color.
- * @param str String that will be converted to a hexadecimal color.
- * @returns A string which is the hexadecimal color.
- */
 export const stringToHex = (str: string): string => {
   const validHex = str.replace(/[^0-9a-fA-F]/g, '');
   const hex = validHex.padStart(6, '0').substring(0, 6);
   return `#${hex}`;
 };
 
-/**
- * A utility function which will check if a string is a hexadecimal color.
- * @param str String that will be checked if it is a hexadecimal color.
- * @param includeHash Boolean which will include the hash in the check.
- * @returns A boolean which is true if the string is a hexadecimal color.
- */
 export const isHexadecimal = (str: string, includeHash = false): boolean => {
   const regex = new RegExp(`^${includeHash ? '#' : ''}[0-9A-Fa-f]{1,6}$`);
   return regex.test(str);

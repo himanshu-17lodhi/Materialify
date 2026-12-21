@@ -9,7 +9,7 @@ import {
 
 import { registerWorkspaceEvents } from '@/plugin/workspaceEvents';
 
-import {unloadPlugin} from './engine/unload';
+import { unloadPlugin } from './engine/unload';
 import {
   ExplorerView,
   InlineTitleView,
@@ -22,7 +22,7 @@ import IconsPickerModal from './ui/icons-picker-modal';
 import { DEFAULT_SETTINGS, IconFolderSettings } from '@/settings/data';
 import IconFolderSettingsUI from './settings/ui';
 import InternalPluginInjector from './types/internal-plugin-injector';
-import iconTabs from './lib/icon-tabs';
+import iconTabs from './lib/iconTabs';
 import dom from '@/utils/dom';
 import customRule from './lib/customRule';
 import icon from './lib/icon';
@@ -36,8 +36,8 @@ import {
   stringToHex,
 } from '@/util';
 import config from '@/config';
-import titleIcon from './lib/icon-title';
-import { IconCache } from './lib/icon-cache';
+import titleIcon from './lib/iconTitle';
+import { IconCache } from './lib/iconCache';
 import { PositionField, buildPositionField } from './editor/live-preview/state';
 import { calculateInlineTitleSize } from '@/utils/text';
 
@@ -97,9 +97,8 @@ export default class IconizePlugin extends Plugin {
   }
 
   async onload() {
-
     console.log('[Materialify] onload started');
-    
+
     await this.loadIconFolderData();
 
     logger.toggleLogging(this.getSettings().debugMode);

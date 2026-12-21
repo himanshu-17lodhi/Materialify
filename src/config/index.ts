@@ -4,7 +4,7 @@ const CSS_PREFIX = 'mf';
 /**
  * The name of the attribute that stores the icon identifier.
  */
-const ICON_ATTRIBUTE_NAME = 'data-icon';
+const AttributeName = 'data-icon';
 
 export default {
   PLUGIN_NAME,
@@ -14,6 +14,6 @@ export default {
     inlineTitle: `${CSS_PREFIX}-inline-title`,
   },
   attributes: {
-    icon: ICON_ATTRIBUTE_NAME,
+    icon: AttributeName,
   },
 };

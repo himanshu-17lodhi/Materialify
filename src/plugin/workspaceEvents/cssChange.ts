@@ -1,6 +1,6 @@
 import { MarkdownView } from 'obsidian';
 import type { InlineTitleView } from '@/types/obsidian';
-import titleIcon from '@/lib/icon-title';
+import titleIcon from '@/lib/iconTitle';
 import IconizePlugin from '@/main';
 import { getAllOpenedFiles } from '@/util';
 import { calculateInlineTitleSize } from '@/utils/text';
