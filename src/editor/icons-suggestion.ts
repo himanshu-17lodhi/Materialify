@@ -7,7 +7,6 @@ import {
   EditorSuggestTriggerInfo,
 } from 'obsidian';
 import icon from '@/lib/icon';
-import { saveIconToIconPack } from '@/util';
 import IconizePlugin from '@/main';
 
 /**
@@ -94,8 +93,6 @@ export default class SuggestionIcon extends EditorSuggest<string> {
   }
 
   selectSuggestion(value: string): void {
-    saveIconToIconPack(this.plugin, value);
-
     // Replace query with iconNameWithPrefix.
     const updatedValue = `${this.plugin.getSettings().iconIdentifier}${value}${
       this.plugin.getSettings().iconIdentifier

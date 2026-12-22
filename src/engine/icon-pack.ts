@@ -1,4 +1,4 @@
-import { logger } from '@/lib/logger-service';
+import { logger } from '@/lib/loggerService';
 import { generateIcon, getNormalizedName } from './util';
 import IconizePlugin from '@/main';
 import { Icon } from '.';
@@ -13,7 +13,6 @@ export class IconPack {
   constructor(
     private plugin: IconizePlugin,
     private name: string,
-    private isCustom: boolean,
   ) {
     this.icons = [];
     this.prefix = this.generatePrefix();
@@ -37,11 +36,11 @@ export class IconPack {
 
   public async delete(): Promise<void> {
     const path = this.plugin.getIconPackManager().getPath();
-    // Check for the icon pack directory and delete it.
+    // Check for the icon pack directory and delete it
     if (await this.plugin.app.vault.adapter.exists(`${path}/${this.name}`)) {
       await this.plugin.app.vault.adapter.rmdir(`${path}/${this.name}`, true);
     }
-    // Check for the icon pack zip file and delete it.
+    // Check for the icon pack zip file and delete it
     if (
       await this.plugin.app.vault.adapter.exists(`${path}/${this.name}.zip`)
     ) {
@@ -50,7 +49,7 @@ export class IconPack {
   }
 
   public addIcon(iconName: string, iconContent: string): Icon | undefined {
-    // Normalize the icon name to remove `-` or `_` in the name.
+    // Normalize the icon name to remove `-` or `_` in the name
     iconName = getNormalizedName(iconName);
     const icon = generateIcon(this, iconName, iconContent);
     if (!icon) {
@@ -66,10 +65,6 @@ export class IconPack {
   }
 
   public removeIcon(path: string, iconName: string): Promise<void> {
-    if (this.isCustom) {
-      return;
-    }
-
     return this.plugin.app.vault.adapter.rmdir(
       `${path}/${this.name}/${iconName}.svg`,
       true,

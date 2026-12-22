@@ -2,8 +2,7 @@ import { Setting, TextComponent } from 'obsidian';
 import IconFolderSetting from './iconFolderSetting';
 import { Notice } from 'obsidian';
 import config from '@/config';
-import { isHexadecimal, stringToHex } from '@/util';
-import { logger } from '@/lib/logger-service';
+import { logger } from '@/lib/loggerService';
 
 export default class FrontmatterOptions extends IconFolderSetting {
   private iconFieldNameTextComp: TextComponent;
@@ -86,13 +85,13 @@ export default class FrontmatterOptions extends IconFolderSetting {
         btn.setButtonText('Refresh').onClick(async () => {
           if (!this.plugin.getSettings().iconInFrontmatterEnabled) {
             new Notice(
-              `[${config.PLUGIN_NAME}] Please enable "Use icon in frontmatter".`,
+              `[${config.PluginName}] Please enable "Use icon in frontmatter".`,
             );
             return;
           }
 
           new Notice(
-            `[${config.PLUGIN_NAME}] Refreshing icons from frontmatter, please wait...`,
+            `[${config.PluginName}] Refreshing icons from frontmatter, please wait...`,
           );
 
           const files = this.plugin.app.vault.getMarkdownFiles();
@@ -106,7 +105,7 @@ export default class FrontmatterOptions extends IconFolderSetting {
               this.plugin.getSettings().iconColorInFrontmatterFieldName;
 
             const iconName = fileCache.frontmatter?.[frontmatterIconKey];
-            let iconColor = fileCache.frontmatter?.[frontmatterIconColorKey];
+            const iconColor = fileCache.frontmatter?.[frontmatterIconColorKey];
 
             if (!iconName) {
               await this.plugin.removeFolderIcon(file.path);
@@ -116,7 +115,7 @@ export default class FrontmatterOptions extends IconFolderSetting {
             if (typeof iconName !== 'string') {
               const message = `${file.path}\nFrontmatter property type \`${frontmatterIconKey}\` has to be of type \`text\`.`;
               logger.warn(message);
-              new Notice(`[${config.PLUGIN_NAME}]\n${message}`);
+              new Notice(`[${config.PluginName}]\n${message}`);
               continue;
             }
 
@@ -130,18 +129,14 @@ export default class FrontmatterOptions extends IconFolderSetting {
             if (typeof iconColor !== 'string') {
               const message = `${file.path}\nFrontmatter property type \`${frontmatterIconColorKey}\` has to be of type \`text\`.`;
               logger.warn(message);
-              new Notice(`[${config.PLUGIN_NAME}]\n${message}`);
+              new Notice(`[${config.PluginName}]\n${message}`);
               continue;
             }
-
-            iconColor = isHexadecimal(iconColor)
-              ? stringToHex(iconColor)
-              : iconColor;
 
             this.plugin.addIconColor(file.path, iconColor);
           }
           new Notice(
-            `[${config.PLUGIN_NAME}] Refreshed icons from frontmatter. Please restart Obsidian to see the changes.`,
+            `[${config.PluginName}] Refreshed icons from frontmatter. Please restart Obsidian to see the changes.`,
           );
         });
       });

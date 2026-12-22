@@ -1,13 +1,12 @@
-import { logger } from '@/lib/logger-service';
+import { logger } from '@/lib/loggerService';
 import { IconPack } from './icon-pack';
 import svg from '@/utils/svg';
 import { Icon } from '.';
 import IconizePlugin from '@/main';
 
 /**
- * Normalizes an icon name by converting hyphenated or underscored strings to PascalCase.
- *
- * @param s Raw icon name.
+ * Normalizes an icon name by converting
+ * hyphenated or underscored strings to PascalCase
  */
 export function getNormalizedName(s: string): string {
   return s
@@ -17,20 +16,15 @@ export function getNormalizedName(s: string): string {
 }
 
 /**
- * Finds the index of the next identifier character following the prefix in an icon string.
- *
- * @param iconName Icon string to evaluate.
+ * Finds the index of the next identifier character
+ * following the prefix in an icon string
  */
 export function nextIdentifier(iconName: string): number {
   return iconName.substring(1).search(/[(A-Z)|(0-9)]/) + 1;
 }
 
 /**
- * Retrieves the raw SVG string of a loaded icon matching the specified prefix and name.
- *
- * @param plugin Plugin instance.
- * @param iconPrefix Prefix of the icon pack.
- * @param iconName Name of the icon.
+ * Retrieves the raw SVG string of a loaded icon matching the specified prefix and name
  */
 export function getSvgFromLoadedIcon(
   plugin: IconizePlugin,
@@ -76,11 +70,7 @@ const svgViewboxRegex = /viewBox="([^"]*)"/g;
 const svgContentRegex = /<svg.*>(.*?)<\/svg>/g;
 
 /**
- * Parses SVG content and constructs an Icon object for an icon pack.
- *
- * @param iconPack Target icon pack.
- * @param iconName Name of the icon.
- * @param content Raw SVG string content.
+ * Parses SVG content and constructs an Icon object for an icon pack
  */
 export function generateIcon(
   iconPack: IconPack,

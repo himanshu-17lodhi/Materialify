@@ -5,34 +5,22 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
 
-    // setupFiles: ['./tests/setup/vitest.setup.ts'],
-    setupFiles: ['./src/test-setup.ts'],
-
+    setupFiles: ['./src/testSetup.ts'],
     environment: 'happy-dom',
-
     coverage: {
       provider: 'v8',
-
       reporter: ['text', 'json-summary', 'json'],
-
       all: false,
-
       include: ['src/**/*.ts'],
-
       exclude: [
         '**/*.test.ts',
-
         'tests/**',
-
         'src/main.ts',
-
         'src/settings/**',
         'src/ui/**',
         'src/migrations/**',
-
         'src/editor/live-preview/**',
         'src/editor/markdown-processors/**',
-
         'src/materialifyIcons/generated.ts',
       ],
 
@@ -44,11 +32,9 @@ export default defineConfig({
       },
     },
   },
-
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),
-
       '@tests': resolve(__dirname, './tests'),
     },
   },

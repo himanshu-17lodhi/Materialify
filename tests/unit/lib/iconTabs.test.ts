@@ -1,5 +1,5 @@
 import { it, describe, beforeEach, expect, vi, MockInstance } from 'vitest';
-import { DEFAULT_FILE_ICON } from '@/util';
+import { fileIcon } from '@/util';
 import iconTabs from '@/lib/iconTabs';
 import dom from '@/utils/dom';
 import customRule from '@/lib/customRule';
@@ -219,7 +219,7 @@ describe('remove', () => {
     const iconContainer = document.createElement('div');
     iconTabs.remove(iconContainer, { replaceWithDefaultIcon: true });
     const expectedContainer = document.createElement('div');
-    expectedContainer.innerHTML = DEFAULT_FILE_ICON;
+    expectedContainer.innerHTML = fileIcon;
     expect(iconContainer.innerHTML).toBe(expectedContainer.innerHTML);
   });
 });

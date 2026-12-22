@@ -9,7 +9,6 @@ import {
 } from 'vitest';
 import icon from '@/lib/icon';
 import { IconPackManager } from '@/engine';
-import * as util from '@/util';
 import SuggestionIcon from '@/editor/icons-suggestion';
 
 vi.mock('obsidian', () => ({
@@ -49,7 +48,6 @@ beforeEach(() => {
       replaceRange: replaceRangeMock,
     },
   } as any;
-  vi.spyOn(util, 'saveIconToIconPack').mockImplementation(() => {});
 });
 
 describe('selectSuggestion', () => {

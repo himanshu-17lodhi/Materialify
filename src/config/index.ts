@@ -1,5 +1,5 @@
-const PLUGIN_NAME = 'Materialify';
-const CSS_PREFIX = 'mf';
+const PluginName = 'Materialify';
+const Prefix = 'mf';
 
 /**
  * The name of the attribute that stores the icon identifier.
@@ -7,11 +7,11 @@ const CSS_PREFIX = 'mf';
 const AttributeName = 'data-icon';
 
 export default {
-  PLUGIN_NAME,
-  CSS_PREFIX,
+  PluginName,
+  Prefix,
   classes: {
-    titleIcon: `${CSS_PREFIX}-title-icon`,
-    inlineTitle: `${CSS_PREFIX}-inline-title`,
+    titleIcon: `${Prefix}-title-icon`,
+    inlineTitle: `${Prefix}-inline-title`,
   },
   attributes: {
     icon: AttributeName,

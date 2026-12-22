@@ -1,4 +1,4 @@
-import { DEFAULT_FILE_DARK_ICON, DEFAULT_FILE_ICON } from '@/util';
+import { fileDarkIcon, fileIcon } from '@/util';
 
 interface RemoveOptions {
   replaceWithDefaultIcon?: boolean;
@@ -13,8 +13,6 @@ export default async function remove(
     iconContainer.style.display = 'none';
   } else {
     const isDark = document.body.classList.contains('theme-dark');
-    iconContainer.innerHTML = isDark
-      ? DEFAULT_FILE_DARK_ICON
-      : DEFAULT_FILE_ICON;
+    iconContainer.innerHTML = isDark ? fileDarkIcon : fileIcon;
   }
 }

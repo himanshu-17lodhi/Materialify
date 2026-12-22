@@ -1,6 +1,6 @@
 import { Setting } from 'obsidian';
 import IconFolderSetting from './iconFolderSetting';
-import { DEFAULT_SETTINGS } from '@/settings/data';
+import { defaults } from '@/settings/data';
 
 export default class RecentlyUsedIconsSetting extends IconFolderSetting {
   public display(): void {
@@ -15,7 +15,7 @@ export default class RecentlyUsedIconsSetting extends IconFolderSetting {
           .setDynamicTooltip()
           .setValue(
             this.plugin.getSettings().recentlyUsedIconsSize ??
-              DEFAULT_SETTINGS.recentlyUsedIconsSize,
+              defaults.recentlyUsedIconsSize,
           )
           .onChange(async (val) => {
             this.plugin.getSettings().recentlyUsedIconsSize = val;

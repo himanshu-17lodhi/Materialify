@@ -3,9 +3,7 @@ import { Notice } from 'obsidian';
 import IconizePlugin from '@/main';
 import { FileManager } from './file-manager';
 import { IconPack } from './icon-pack';
-import { readZipFile } from '@/zip-util';
-import { logger } from '@/lib/logger-service';
-import JSZip from 'jszip';
+import { logger } from '@/lib/loggerService';
 import { generateIcon, getNormalizedName, nextIdentifier } from './util';
 import { iconPackName } from '@/materialifyIcons/constants';
 import { createIconPack } from '@/materialifyIcons/pack';
@@ -21,15 +19,10 @@ export interface Icon {
   svgElement: string;
 }
 
-/**
- * Manages loading, caching and lifecycle operations
- * for icon packs and preloaded icons
- */
 export class IconPackManager {
   private path: string;
   private iconPacks: IconPack[];
   private fileManager: FileManager;
-
   private preloadedIcons: Icon[];
 
   constructor(
@@ -37,7 +30,6 @@ export class IconPackManager {
     path: string,
   ) {
     this.setPath(path);
-
     this.fileManager = new FileManager(plugin);
     this.iconPacks = [];
     this.preloadedIcons = [];
@@ -47,76 +39,37 @@ export class IconPackManager {
     if (!this.getIconPackByName(iconPackName)) {
       this.iconPacks.push(createIconPack(this.plugin));
     }
-
-    const loadedIconPacks = await this.plugin.app.vault.adapter.list(this.path);
-    for (let i = 0; i < loadedIconPacks.files.length; i++) {
-      const fileName = loadedIconPacks.files[i];
-      if (fileName.endsWith('.zip')) {
-        const iconPackName = fileName.split('/').pop().split('.zip')[0];
-        if (iconPackName === iconPackName) {
-          continue;
-        }
-
-        const iconPack = new IconPack(this.plugin, iconPackName, false);
-
-        this.iconPacks.push(iconPack);
-        logger.info(`Initialized icon pack '${iconPackName}'`);
-      }
-    }
-
-    // if (this.plugin.doesUseNativeLucideIconPack()) {
-    //   const iconPack = this.lucideIconPack.init();
-    //   this.iconPacks.push(iconPack);
-    // }
   }
 
   public async loadAll(): Promise<void> {
     const loadedIconPacks = await this.plugin.app.vault.adapter.list(this.path);
 
-    // Extract all zip files which will be downloaded icon packs.
-    const zipFiles: Record<string, JSZip.JSZipObject[]> = {};
-    for (let i = 0; i < loadedIconPacks.files.length; i++) {
-      const fileName = loadedIconPacks.files[i];
-      if (fileName.endsWith('.zip')) {
-        const arrayBuffer =
-          await this.plugin.app.vault.adapter.readBinary(fileName);
-        const files = await readZipFile(arrayBuffer);
-        const iconPackName = fileName.split('/').pop().split('.zip')[0];
-        zipFiles[iconPackName] = files;
-      }
-    }
-
-    // Check for custom-made icon packs.
-    for (let i = 0; i < loadedIconPacks.folders.length; i++) {
-      const folderName = loadedIconPacks.folders[i].split('/').pop();
-      if (folderName === iconPackName) {
+    for (const folderPath of loadedIconPacks.folders) {
+      const folderName = folderPath.split('/').pop();
+      if (!folderName || folderName === iconPackName) {
         continue;
       }
 
-      // Continue if the icon pack does have a zip file.
-      if (zipFiles[folderName]) {
-        continue;
-      }
-
-      const iconPack = new IconPack(this.plugin, folderName, true);
-
+      const iconPack = new IconPack(this.plugin, folderName);
       const files = await this.fileManager.getFilesInDirectory(
         `${this.path}/${folderName}`,
       );
       const loadedIcons: Icon[] = [];
-      // Convert files into loaded svgs.
-      for (let j = 0; j < files.length; j++) {
-        const iconNameRegex = files[j].match(
-          new RegExp(this.path + '/' + folderName + '/(.*)'),
-        );
-        const iconName = getNormalizedName(iconNameRegex[1]);
-        const iconContent = await this.plugin.app.vault.adapter.read(files[j]);
+
+      for (const file of files) {
+        const match = file.match(new RegExp(`${this.path}/${folderName}/(.*)`));
+        if (!match) {
+          continue;
+        }
+        const iconName = getNormalizedName(match[1]);
+        const iconContent = await this.plugin.app.vault.adapter.read(file);
         const icon = generateIcon(iconPack, iconName, iconContent);
         if (icon) {
           loadedIcons.push(icon);
         }
       }
 
+      iconPack.setIcons(loadedIcons);
       if (!this.getIconPackByName(folderName)) {
         this.iconPacks.push(iconPack);
         logger.info(
@@ -124,82 +77,17 @@ export class IconPackManager {
         );
       }
     }
-
-    // Extract all files from the zip files
-    for (const zipFile in zipFiles) {
-      if (zipFile === iconPackName) {
-        continue;
-      }
-
-      const files = zipFiles[zipFile];
-      const existingIconPack = this.getIconPackByName(zipFile);
-      const iconPack =
-        existingIconPack ?? new IconPack(this.plugin, zipFile, false);
-      const loadedIcons: Icon[] = await this.fileManager.getIconsFromZipFile(
-        iconPack,
-        files,
-      );
-
-      iconPack.setIcons(loadedIcons);
-      if (!existingIconPack) {
-        this.iconPacks.push(iconPack);
-      }
-      logger.info(
-        `Loaded icon pack '${zipFile}' (amount of icons: ${loadedIcons.length})`,
-      );
-    }
   }
 
   public async createDefaultDirectory(): Promise<void> {
     await this.fileManager.createDirectory(this.path, '');
   }
 
-  public addIconPack(iconPack: IconPack): void {
-    this.iconPacks.push(iconPack);
-  }
-
-  public async extractIcon(icon: Icon, iconContent: string): Promise<void> {
-    const doesIconPackDirExist = await this.plugin.app.vault.adapter.exists(
-      `${this.path}/${icon.iconPackName}`,
-    );
-    if (!doesIconPackDirExist) {
-      await this.plugin.app.vault.adapter.mkdir(
-        `${this.path}/${icon.iconPackName}`,
-      );
-    }
-
-    const dataPath = `${this.path}/${icon.iconPackName}/data.json`;
-    if (!(await this.plugin.app.vault.adapter.exists(dataPath))) {
-      await this.plugin.app.vault.adapter.write(
-        dataPath,
-        JSON.stringify(
-          { name: icon.iconPackName, prefix: icon.prefix },
-          null,
-          2,
-        ),
-      );
-    }
-
-    const doesIconFileExists = await this.plugin.app.vault.adapter.exists(
-      `${this.path}/${icon.iconPackName}/${icon.name}.svg`,
-    );
-    if (!doesIconFileExists) {
-      await this.fileManager.createFile(
-        icon.iconPackName,
-        this.path,
-        `${icon.name}.svg`,
-        iconContent,
-      );
-    }
-  }
-
   public async loadUsedIcons(icons: string[]): Promise<void> {
-    for (let i = 0; i < icons.length; i++) {
-      const entry = icons[i];
+    for (const entry of icons) {
       if (!entry) {
         continue;
       }
-
       await this.loadPreloadedIcon(entry);
     }
   }
@@ -210,10 +98,7 @@ export class IconPackManager {
     const name = iconName.substring(nextLetter);
 
     const iconPack = this.getIconPackByPrefix(prefix);
-
     if (!iconPack) {
-      // Ignore because background check automatically adds the icons and icon pack
-      // directories.
       if (!this.plugin.getSettings().iconsBackgroundCheckEnabled) {
         new Notice(
           `Seems like you do not have an icon pack installed. (${iconName})`,
@@ -223,7 +108,7 @@ export class IconPackManager {
       return;
     }
 
-    const fullPath = this.path + '/' + iconPack.getName() + '/' + name + '.svg';
+    const fullPath = `${this.path}/${iconPack.getName()}/${name}.svg`;
     if (!(await this.plugin.app.vault.adapter.exists(fullPath))) {
       logger.error(
         `Icon with name '${name}' was not found (full path: ${fullPath})`,
@@ -233,23 +118,8 @@ export class IconPackManager {
 
     const content = await this.plugin.app.vault.adapter.read(fullPath);
     const icon = generateIcon(iconPack, name, content);
-    this.preloadedIcons.push(icon);
-  }
-
-  public async createCustomIconPackDirectory(dir: string): Promise<void> {
-    await this.fileManager.createDirectory(this.path, dir);
-    const iconPack = new IconPack(this.plugin, dir, true);
-    this.iconPacks.push(iconPack);
-    const dataPath = `${this.path}/${dir}/data.json`;
-    if (!(await this.plugin.app.vault.adapter.exists(dataPath))) {
-      await this.plugin.app.vault.adapter.write(
-        dataPath,
-        JSON.stringify(
-          { name: dir, prefix: iconPack.getPrefix(), custom: true },
-          null,
-          2,
-        ),
-      );
+    if (icon) {
+      this.preloadedIcons.push(icon);
     }
   }
 
@@ -257,71 +127,48 @@ export class IconPackManager {
     from: string,
     to: string,
   ): Promise<void> {
-    // Tries to move all icon packs to the new folder.
-    for (let i = 0; i < this.iconPacks.length; i++) {
-      const iconPack = this.iconPacks[i];
-      const iconPackName = iconPack.getName();
+    for (const iconPack of this.iconPacks) {
+      const packName = iconPack.getName();
       if (
-        await this.plugin.app.vault.adapter.exists(`${from}/${iconPackName}`)
+        !(await this.plugin.app.vault.adapter.exists(`${from}/${packName}`))
       ) {
-        // Tries to create a new directory in the new path.
-        const doesDirExist = await this.fileManager.createDirectory(
-          this.path,
-          iconPackName,
-        );
-        if (doesDirExist) {
-          new Notice(`Directory withName ${iconPackName} already exists.`);
-          continue;
-        }
+        continue;
       }
 
-      new Notice(`Moving ${iconPackName}...`);
-
-      // Move the zip file.
-      if (
-        await this.plugin.app.vault.adapter.exists(
-          `${from}/${iconPackName}.zip`,
-        )
-      ) {
-        await this.plugin.app.vault.adapter.copy(
-          `${from}/${iconPackName}.zip`,
-          `${to}/${iconPackName}.zip`,
-        );
+      const doesDirExist = await this.fileManager.createDirectory(
+        this.path,
+        packName,
+      );
+      if (doesDirExist) {
+        new Notice(`Directory with name ${packName} already exists.`);
+        continue;
       }
 
-      // Move all other files inside of the iconpack directory.
+      new Notice(`Moving ${packName}...`);
       const filesInDirectory = await this.fileManager.getFilesInDirectory(
-        `${from}/${iconPackName}`,
+        `${from}/${packName}`,
       );
 
       for (const file of filesInDirectory) {
         const fileName = file.split('/').pop();
         await this.plugin.app.vault.adapter.copy(
-          `${from}/${iconPackName}/${fileName}`,
-          `${to}/${iconPackName}/${fileName}`,
+          `${from}/${packName}/${fileName}`,
+          `${to}/${packName}/${fileName}`,
         );
       }
 
-      new Notice(`...moved ${iconPackName}`);
+      new Notice(`...moved ${packName}`);
     }
 
-    // Removes all the existing icon packs in the `from` directory.
-    for (let i = 0; i < this.iconPacks.length; i++) {
-      const iconPack = this.iconPacks[i];
-      const iconPackName = iconPack.getName();
-      if (
-        await this.plugin.app.vault.adapter.exists(`${from}/${iconPackName}`)
-      ) {
-        await this.plugin.app.vault.adapter.rmdir(
-          `${from}/${iconPackName}`,
-          true,
-        );
+    for (const iconPack of this.iconPacks) {
+      const packName = iconPack.getName();
+      if (await this.plugin.app.vault.adapter.exists(`${from}/${packName}`)) {
+        await this.plugin.app.vault.adapter.rmdir(`${from}/${packName}`, true);
       }
     }
 
-    // Remove root directory that contains all the icon packs.
     if (!to.startsWith(from)) {
-      await this.plugin.app.vault.adapter.rmdir(`${from}`, true);
+      await this.plugin.app.vault.adapter.rmdir(from, true);
     }
   }
 
@@ -332,10 +179,6 @@ export class IconPackManager {
           icon.name === iconName || icon.prefix + icon.name === iconName,
       ) !== undefined
     );
-  }
-
-  public doesIconPackExist(iconPackName: string): Promise<boolean> {
-    return this.plugin.app.vault.adapter.exists(`${this.path}/${iconPackName}`);
   }
 
   public get allLoadedIconNames(): Icon[] {
@@ -349,28 +192,16 @@ export class IconPackManager {
     if (newPath === 'plugins/obsidian-icon-folder/icons') {
       newPath = '.obsidian/plugins/obsidian-icon-folder/icons';
       new Notice(
-        `[${config.PLUGIN_NAME}] Due to a change in version v1.2.2, the icon pack folder changed. Please change it in the settings to not be directly in /plugins.`,
+        `[${config.PluginName}] Due to a change in version v1.2.2, the icon pack folder changed. Please change it in the settings to not be directly in /plugins.`,
         8000,
       );
     }
 
-    // Remove the beginning slash because paths which start with `/` are the same as without
-    // a slash.
     if (newPath.startsWith('/')) {
       newPath = newPath.slice(1);
     }
 
     this.path = newPath;
-  }
-
-  public async removeIconPack(iconPack: IconPack): Promise<void> {
-    const iconPackIndex = this.iconPacks.findIndex(
-      (ip) => ip.getName() === iconPack.getName(),
-    );
-    if (iconPackIndex > -1) {
-      this.iconPacks.splice(iconPackIndex);
-    }
-    await iconPack.delete();
   }
 
   public getPath(): string {
@@ -391,10 +222,6 @@ export class IconPackManager {
 
   public getPreloadedIcons(): Icon[] {
     return this.preloadedIcons;
-  }
-
-  public getFileManager(): FileManager {
-    return this.fileManager;
   }
 }
 

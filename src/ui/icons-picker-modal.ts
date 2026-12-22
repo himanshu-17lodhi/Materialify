@@ -2,7 +2,6 @@ import { App, FuzzyMatch, FuzzySuggestModal } from 'obsidian';
 import IconizePlugin from '@/main';
 import { type Icon } from '@/engine';
 import dom from '@/utils/dom';
-import { saveIconToIconPack } from '@/util';
 import { getSvgFromLoadedIcon, nextIdentifier } from '@/engine/util';
 
 export default class IconsPickerModal extends FuzzySuggestModal<any> {
@@ -80,16 +79,10 @@ export default class IconsPickerModal extends FuzzySuggestModal<any> {
 
   onChooseItem(item: Icon | string): void {
     const iconNameWithPrefix =
-      typeof item === 'object'
-        ? item.prefix + item.name
-        : item;
+      typeof item === 'object' ? item.prefix + item.name : item;
     dom.createIconNode(this.plugin, this.path, iconNameWithPrefix);
     this.onSelect?.(iconNameWithPrefix);
     this.plugin.addFolderIcon(this.path, item);
-    // Extracts the icon file to the icon pack.
-    if (typeof item === 'object') {
-      saveIconToIconPack(this.plugin, iconNameWithPrefix);
-    }
     this.plugin.notifyPlugins();
   }
 
@@ -102,7 +95,7 @@ export default class IconsPickerModal extends FuzzySuggestModal<any> {
     //   return;
     // }
 
-    // Render subheadlines for modal.
+    // Render subheadlines for modal
     if (this.recentlyUsedItems.size !== 0 && this.inputEl.value.length === 0) {
       if (this.renderIndex === 0) {
         const subheadline = this.resultContainerEl.createDiv();

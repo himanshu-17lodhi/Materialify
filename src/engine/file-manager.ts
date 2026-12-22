@@ -1,17 +1,12 @@
 import config from '@/config';
-import { logger } from '@/lib/logger-service';
+import { logger } from '@/lib/loggerService';
 import IconizePlugin from '@/main';
 import { Notice } from 'obsidian';
-import { generateIcon, getNormalizedName } from './util';
-import JSZip from 'jszip';
-import { getFileFromJSZipFile } from '@/zip-util';
-import { Icon } from '.';
-import { IconPack } from './icon-pack';
+import { getNormalizedName } from './util';
 
 export class FileManager {
   constructor(private plugin: IconizePlugin) {}
 
-  // TODO: Maybe remove `path` and combine with `dir` param.
   public async createFile(
     iconPackName: string,
     path: string,
@@ -36,7 +31,7 @@ export class FileManager {
           `Renamed old file ${normalizedFilename} to ${newFilename} due to duplication`,
         );
         new Notice(
-          `[${config.PLUGIN_NAME}] Renamed ${normalizedFilename} to ${newFilename} to avoid duplication.`,
+          `[${config.PluginName}] Renamed ${normalizedFilename} to ${newFilename} to avoid duplication.`,
           8000,
         );
       } else {
@@ -44,7 +39,7 @@ export class FileManager {
           `Could not create icons with duplicated file names (file name: ${normalizedFilename})`,
         );
         new Notice(
-          `[${config.PLUGIN_NAME}] Could not create duplicated icon name (${normalizedFilename})`,
+          `[${config.PluginName}] Could not create duplicated icon name (${normalizedFilename})`,
           8000,
         );
       }
@@ -78,38 +73,5 @@ export class FileManager {
     }
 
     return (await this.plugin.app.vault.adapter.list(dir)).files;
-  }
-
-  // TODO: Maybe remove `path` and combine with `dir` param.
-  public async createZipFile(
-    path: string,
-    filename: string,
-    buffer: ArrayBuffer,
-  ): Promise<void> {
-    await this.plugin.app.vault.adapter.writeBinary(
-      `${path}/${filename}`,
-      buffer,
-    );
-  }
-
-  public async getIconsFromZipFile(
-    iconPack: IconPack,
-    files: JSZip.JSZipObject[],
-  ): Promise<Icon[]> {
-    const loadedIcons: Icon[] = [];
-
-    for (let j = 0; j < files.length; j++) {
-      // Checks if the icon pack has an extra path. Also ignores files which do not start
-      // with the extra path.
-
-      const file = await getFileFromJSZipFile(files[j]);
-      const iconContent = await file.text();
-      const iconName = getNormalizedName(file.name);
-      const icon = generateIcon(iconPack, iconName, iconContent);
-      if (icon) {
-        loadedIcons.push(icon);
-      }
-    }
-    return loadedIcons;
   }
 }

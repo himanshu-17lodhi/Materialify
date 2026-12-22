@@ -6,12 +6,10 @@ import { materialIconThemeSvgByName } from './generated';
 import { defaultOverrides, iconPackName } from './constants';
 
 /**
- * Creates and populates the built-in Material icon theme pack instance
- * @param plugin Plugin instance
+ * Creates and populates the built-in Material icon theme pack instance.
  */
-
 export const createIconPack = (plugin: IconizePlugin): IconPack => {
-  const iconPack = new IconPack(plugin, iconPackName, true);
+  const iconPack = new IconPack(plugin, iconPackName);
   const icons = Object.entries(materialIconThemeSvgByName).reduce<Icon[]>(
     (result, [iconName, svgContent]) => {
       const resolvedSvgContent = defaultOverrides[iconName] ?? svgContent;

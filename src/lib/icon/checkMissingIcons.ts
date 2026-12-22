@@ -1,11 +1,7 @@
 import config from '@/config';
 import { Icon } from '@/engine';
-import {
-  getNormalizedName,
-  getSvgFromLoadedIcon,
-  nextIdentifier,
-} from '@/engine/util';
-import { logger } from '@/lib/logger-service';
+import { getNormalizedName, nextIdentifier } from '@/engine/util';
+import { logger } from '@/lib/loggerService';
 import IconizePlugin, { FolderIconObject } from '@/main';
 import dom from '@/utils/dom';
 
@@ -16,11 +12,8 @@ export default async function checkMissingIcons(
   data: [string, string | FolderIconObject][],
 ): Promise<void> {
   const missingIcons: Set<Icon> = new Set();
-  const allIcons: Map<string, boolean> = new Map();
 
-  const getMissingIcon = async (
-    iconNameWithPrefix: string,
-  ): Promise<Icon | null> => {
+  const getMissingIcon = (iconNameWithPrefix: string): Icon | null => {
     const iconNextIdentifier = nextIdentifier(iconNameWithPrefix);
     const iconName = iconNameWithPrefix.substring(iconNextIdentifier);
     const iconPrefix = iconNameWithPrefix.substring(0, iconNextIdentifier);
@@ -42,62 +35,36 @@ export default async function checkMissingIcons(
       return null;
     }
 
-    const doesIconFileExists = await plugin.app.vault.adapter.exists(
-      `${plugin.getIconPackManager().getPath()}/${iconPack.getName()}/${iconName}.svg`,
-    );
-
-    if (!doesIconFileExists) {
-      const possibleIcon = getSvgFromLoadedIcon(plugin, iconPrefix, iconName);
-
-      if (!possibleIcon) {
-        logger.error(
-          `Icon SVG with name ${iconNameWithPrefix} could not be found`,
-        );
-        return null;
-      }
-
-      await plugin.getIconPackManager().extractIcon(icon, possibleIcon);
-
-      return icon;
-    }
-
     return null;
   };
 
   for (const rule of plugin.getSettings().rules) {
-    allIcons.set(rule.icon, true);
-
-    const icon = await getMissingIcon(rule.icon);
-
+    const icon = getMissingIcon(rule.icon);
     if (icon) {
       missingIcons.add(icon);
     }
   }
 
   for (const [, value] of data) {
-    let iconNameWithPrefix = value as string;
-
-    if (typeof value === 'object') {
-      iconNameWithPrefix = value.iconName;
-    }
+    const iconNameWithPrefix =
+      typeof value === 'object' ? value.iconName : value;
 
     if (iconNameWithPrefix) {
-      allIcons.set(iconNameWithPrefix, true);
-
-      const icon = await getMissingIcon(iconNameWithPrefix);
-
+      const icon = getMissingIcon(iconNameWithPrefix);
       if (icon) {
         missingIcons.add(icon);
       }
     }
   }
 
-  if (missingIcons.size !== 0) {
-    new Notice(
-      `[${config.PLUGIN_NAME}] Background Check: found missing icons. Adding missing icons...`,
-      10000,
-    );
+  if (missingIcons.size === 0) {
+    return;
   }
+
+  new Notice(
+    `[${config.PluginName}] Background Check: found missing icons. Adding missing icons...`,
+    10000,
+  );
 
   for (const icon of missingIcons) {
     const normalizedName = getNormalizedName(icon.prefix + icon.name);
@@ -111,50 +78,8 @@ export default async function checkMissingIcons(
     });
   }
 
-  if (missingIcons.size !== 0) {
-    new Notice(
-      `[${config.PLUGIN_NAME}] Background Check: added missing icons`,
-      10000,
-    );
-  }
-
-  for (const iconPack of plugin.getIconPackManager().getIconPacks()) {
-    const doesIconPackExist = await plugin.app.vault.adapter.exists(
-      `${plugin.getIconPackManager().getPath()}/${iconPack.getName()}`,
-    );
-
-    if (!doesIconPackExist) {
-      continue;
-    }
-
-    const iconFiles = await plugin.app.vault.adapter.list(
-      `${plugin.getIconPackManager().getPath()}/${iconPack.getName()}`,
-    );
-
-    for (const iconFilePath of iconFiles.files) {
-      const iconNameWithExtension = iconFilePath.split('/').pop();
-
-      const iconName = iconNameWithExtension?.substring(
-        0,
-        iconNameWithExtension.length - 4,
-      );
-
-      const iconNameWithPrefix = iconPack.getPrefix() + iconName;
-      const doesIconExist = allIcons.get(iconNameWithPrefix);
-
-      if (!doesIconExist) {
-        const path = `${plugin.getIconPackManager().getPath()}/${iconPack.getName()}/${iconName}.svg`;
-
-        const doesPathExist = await plugin.app.vault.adapter.exists(path);
-
-        if (doesPathExist) {
-          logger.info(
-            `Removing icon with path '${path}' because it is not used anymore`,
-          );
-
-          await plugin.app.vault.adapter.remove(path);
-        }
-      }
-    }
-  }
+  new Notice(
+    `[${config.PluginName}] Background Check: added missing icons`,
+    10000,
+  );
 }

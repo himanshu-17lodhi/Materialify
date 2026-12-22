@@ -2,9 +2,9 @@ import { Setting, ColorComponent } from 'obsidian';
 import IconFolderSetting from './iconFolderSetting';
 import helper from '@/settings/helper';
 import { ResetButtonComponent } from '@/settings/ResetButtonComponent';
-import { DEFAULT_SETTINGS } from '@/settings/data';
+import { defaults } from '@/settings/data';
 
-const DEFAULT_VALUE = DEFAULT_SETTINGS.iconColor;
+const DEFAULT_VALUE = defaults.iconColor;
 
 export default class IconColorSetting extends IconFolderSetting {
   public display(): void {

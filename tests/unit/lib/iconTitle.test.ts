@@ -51,7 +51,7 @@ describe('add', () => {
     const parentEl = document.createElement('div');
     const inlineTitleEl = document.createElement('div');
     const titleIconEl = document.createElement('div');
-    titleIconEl.classList.add(config.CSS_PREFIX);
+    titleIconEl.classList.add(config.Prefix);
     parentEl.appendChild(titleIconEl);
     parentEl.appendChild(inlineTitleEl);
 
@@ -96,7 +96,7 @@ describe('updateStyle', () => {
     const parentEl = document.createElement('div');
     const inlineTitleEl = document.createElement('div');
     inlineTitleEl.innerHTML = '<svg></svg>';
-    inlineTitleEl.classList.add(config.CSS_PREFIX);
+    inlineTitleEl.classList.add(config.Prefix);
     parentEl.appendChild(inlineTitleEl);
 
     titleIcon.updateStyle(inlineTitleEl, { fontSize: 10 });
@@ -109,7 +109,7 @@ describe('hide', () => {
   it('should set the `display` style to `none`, if the title icon element exists', () => {
     const parentEl = document.createElement('div');
     const titleIconEl = document.createElement('div');
-    titleIconEl.classList.add(config.CSS_PREFIX);
+    titleIconEl.classList.add(config.Prefix);
     const inlineTitleEl = document.createElement('div');
     parentEl.appendChild(titleIconEl);
     parentEl.appendChild(inlineTitleEl);
@@ -138,7 +138,7 @@ describe('remove', () => {
   it('should remove the title icon element, if the title icon element exists', () => {
     const parentEl = document.createElement('div');
     const titleIconEl = document.createElement('div');
-    titleIconEl.classList.add(config.CSS_PREFIX);
+    titleIconEl.classList.add(config.Prefix);
     const inlineTitleEl = document.createElement('div');
     parentEl.appendChild(titleIconEl);
     parentEl.appendChild(inlineTitleEl);

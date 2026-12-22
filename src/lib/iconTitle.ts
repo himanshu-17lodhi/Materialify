@@ -4,7 +4,7 @@ import svg from '@/utils/svg';
 import { IconInTitlePosition } from '@/settings/data';
 
 const getTitleIcon = (leaf: HTMLElement): HTMLElement | null => {
-  return leaf.querySelector(`.${config.CSS_PREFIX}`);
+  return leaf.querySelector(`.${config.Prefix}`);
 };
 
 interface Options {
@@ -43,7 +43,7 @@ const add = (
     titleIcon.style.marginInline = '0';
   }
 
-  titleIcon.classList.add(config.CSS_PREFIX);
+  titleIcon.classList.add(config.Prefix);
   titleIcon.innerHTML = svgElement;
 
   let wrapperElement = inlineTitleEl.parentElement;

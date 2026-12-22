@@ -8,7 +8,6 @@ import {
 } from 'obsidian';
 
 import { registerWorkspaceEvents } from '@/plugin/workspaceEvents';
-
 import { unloadPlugin } from './engine/unload';
 import {
   ExplorerView,
@@ -19,7 +18,7 @@ import {
 import { registerCommands } from '@/plugin/commands';
 import { registerMarkdownFeatures } from '@/plugin/markdown';
 import IconsPickerModal from './ui/icons-picker-modal';
-import { DEFAULT_SETTINGS, IconFolderSettings } from '@/settings/data';
+import { defaults, IconFolderSettings } from '@/settings/data';
 import IconFolderSettingsUI from './settings/ui';
 import InternalPluginInjector from './types/internal-plugin-injector';
 import iconTabs from './lib/iconTabs';
@@ -28,13 +27,7 @@ import customRule from './lib/customRule';
 import icon from './lib/icon';
 import BookmarkInternalPlugin from './internal-plugins/bookmark';
 import OutlineInternalPlugin from './internal-plugins/outline';
-import {
-  getAllOpenedFiles,
-  isHexadecimal,
-  removeIconFromIconPack,
-  saveIconToIconPack,
-  stringToHex,
-} from '@/util';
+import { getAllOpenedFiles } from '@/util';
 import config from '@/config';
 import titleIcon from './lib/iconTitle';
 import { IconCache } from './lib/iconCache';
@@ -42,7 +35,7 @@ import { PositionField, buildPositionField } from './editor/live-preview/state';
 import { calculateInlineTitleSize } from '@/utils/text';
 
 import ChangeColorModal from './ui/change-color-modal';
-import { logger } from '@/lib/logger-service';
+import { logger } from '@/lib/loggerService';
 import { EventEmitter } from '@/events/emitter';
 import IconizeAPI, { getApi } from './lib/api';
 import { Icon, IconPackManager } from './engine';
@@ -153,9 +146,7 @@ export default class IconizePlugin extends Plugin {
     registerMarkdownFeatures(this);
 
     this.registerEvent(
-      // Registering file menu event for listening to file pinning and unpinning.
       this.app.workspace.on('file-menu', (menu, file) => {
-        // I've researched other ways of doing this. However, there is no other way to listen to file pinning and unpinning.
         menu.onHide(() => {
           const path = file.path;
           if (this.getSettings().iconInTabsEnabled) {
@@ -707,22 +698,19 @@ export default class IconizePlugin extends Plugin {
 
             if (typeof newIconName !== 'string') {
               new Notice(
-                `[${config.PLUGIN_NAME}] Frontmatter property type \`icon\` has to be of type \`text\`.`,
+                `[${config.PluginName}] Frontmatter property type \`icon\` has to be of type \`text\`.`,
               );
               return;
             }
 
             if (newIconColor && typeof newIconColor !== 'string') {
               new Notice(
-                `[${config.PLUGIN_NAME}] Frontmatter property type \`iconColor\` has to be of type \`text\`.`,
+                `[${config.PluginName}] Frontmatter property type \`iconColor\` has to be of type \`text\`.`,
               );
               return;
             }
 
-            let iconColor = newIconColor;
-            if (isHexadecimal(iconColor)) {
-              iconColor = stringToHex(iconColor);
-            }
+            const iconColor = newIconColor;
 
             const cachedIcon = IconCache.getInstance().get(file.path);
             if (
@@ -733,15 +721,6 @@ export default class IconizePlugin extends Plugin {
             }
 
             this.frontmatterCache.add(file.path);
-            try {
-              saveIconToIconPack(this, newIconName);
-            } catch (e) {
-              logger.warn(
-                `Something went wrong while saving icon to icon pack (error: ${e})`,
-              );
-              new Notice(e.message);
-              return;
-            }
 
             dom.createIconNode(this, file.path, newIconName, {
               color: iconColor,
@@ -857,26 +836,7 @@ export default class IconizePlugin extends Plugin {
     if (!this.data[path]) {
       return;
     }
-
-    // Saves the icon name with prefix to remove it from the icon pack directory later.
-    const iconData = this.data[path];
-
     delete this.data[path];
-
-    // Removes the icon from the icon pack directory if it is not used as an icon somewhere
-    // else.
-    if (iconData) {
-      let iconNameWithPrefix = iconData as string | FolderIconObject;
-      if (typeof iconData === 'object') {
-        iconNameWithPrefix = (iconData as FolderIconObject).iconName;
-      } else {
-        iconNameWithPrefix = iconData as string;
-      }
-
-      removeIconFromIconPack(this, iconNameWithPrefix);
-    }
-
-    //this.addIconsToSearch();
     this.saveIconFolderData();
   }
 
@@ -911,7 +871,7 @@ export default class IconizePlugin extends Plugin {
 
   public getSettings(): IconFolderSettings {
     if (!this.data.settings) {
-      this.data.settings = { ...DEFAULT_SETTINGS };
+      this.data.settings = { ...defaults };
     }
     return this.data.settings as IconFolderSettings;
   }
@@ -921,15 +881,11 @@ export default class IconizePlugin extends Plugin {
 
     // Initialize data if null
     if (!data) {
-      this.data = { settings: { ...DEFAULT_SETTINGS } };
+      this.data = { settings: { ...defaults } };
     } else {
       this.data = data;
       // Ensure settings exists and has all default keys
-      this.data.settings = Object.assign(
-        {},
-        DEFAULT_SETTINGS,
-        this.data.settings,
-      );
+      this.data.settings = Object.assign({}, defaults, this.data.settings);
     }
   }
 
@@ -981,8 +937,6 @@ export default class IconizePlugin extends Plugin {
   /**
    * Returns a possible data path by the given value. This function checks for
    * direct icon and custom rules.
-   * @param value String that will be used to find the data path.
-   * @returns String that is the data path or `undefined` if no data path was found.
    */
   getDataPathByValue(value: string): string | undefined {
     return Object.entries(this.data).find(([k, v]) => {

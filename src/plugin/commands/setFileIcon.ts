@@ -1,7 +1,7 @@
 import { EditorWithEditorComponent } from '@/types/obsidian';
 import { IconCache } from '@/lib/iconCache';
 import iconTabs from '@/lib/iconTabs';
-import { logger } from '@/lib/logger-service';
+import { logger } from '@/lib/loggerService';
 import IconizePlugin from '@/main';
 import IconsPickerModal from '@/ui/icons-picker-modal';
 

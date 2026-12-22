@@ -6,12 +6,7 @@ import dom from '@/utils/dom';
 import icon from '@/lib/icon';
 import IconizePlugin from '@/main';
 import config from '@/config';
-import {
-  DEFAULT_FILE_DARK_ICON,
-  DEFAULT_FILE_ICON,
-  DEFAULT_FOLDER_DARK_ICON,
-  DEFAULT_FOLDER_ICON,
-} from '@/util';
+import { fileDarkIcon, fileIcon, folderDarkIcon, folderIcon } from '@/util';
 
 interface BookmarksView extends View {
   itemDoms: WeakMap<BookmarkItem, BookmarkItemValue>;
@@ -57,13 +52,9 @@ export default class BookmarkInternalPlugin extends InternalPluginInjector {
         const item = items.find((item) => item.path === filePath);
         const isDark = document.body.classList.contains('theme-dark');
         if (item?.type === 'file') {
-          iconNode.innerHTML = isDark
-            ? DEFAULT_FILE_DARK_ICON
-            : DEFAULT_FILE_ICON;
+          iconNode.innerHTML = isDark ? fileDarkIcon : fileIcon;
         } else if (item?.type === 'folder') {
-          iconNode.innerHTML = isDark
-            ? DEFAULT_FOLDER_DARK_ICON
-            : DEFAULT_FOLDER_ICON;
+          iconNode.innerHTML = isDark ? folderDarkIcon : folderIcon;
         }
       }
       return;
@@ -158,14 +149,14 @@ export default class BookmarkInternalPlugin extends InternalPluginInjector {
       !this.plugin.app.internalPlugins.getPluginById('file-explorer').enabled
     ) {
       console.info(
-        `[${config.PLUGIN_NAME}/Bookmarks] Skipping bookmark internal plugin registration because file-explorer is not enabled.`,
+        `[${config.PluginName}/Bookmarks] Skipping bookmark internal plugin registration because file-explorer is not enabled.`,
       );
       return;
     }
 
     if (!this.enabled) {
       console.info(
-        `[${config.PLUGIN_NAME}/Bookmarks] Skipping bookmark internal plugin registration because it's not enabled.`,
+        `[${config.PluginName}/Bookmarks] Skipping bookmark internal plugin registration because it's not enabled.`,
       );
       return;
     }

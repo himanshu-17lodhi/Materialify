@@ -1,6 +1,6 @@
 import svg from '@/utils/svg';
 import icon from '@/lib/icon';
-import { logger } from '@/lib/logger-service';
+import { logger } from '@/lib/loggerService';
 import {
   calculateFontTextSize,
   calculateHeaderSize,

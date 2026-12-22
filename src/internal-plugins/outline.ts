@@ -2,7 +2,7 @@ import InternalPluginInjector from '@/types/internal-plugin-injector';
 import { createIconShortcodeRegex } from '@/editor/markdown-processors';
 import svg from '@/utils/svg';
 import icon from '@/lib/icon';
-import { LoggerPrefix, logger } from '@/lib/logger-service';
+import { LoggerPrefix, logger } from '@/lib/loggerService';
 import IconizePlugin from '@/main';
 import { requireApiVersion, View, WorkspaceLeaf } from 'obsidian';
 

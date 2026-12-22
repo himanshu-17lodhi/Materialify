@@ -1,13 +1,13 @@
 import { Setting, SliderComponent } from 'obsidian';
 import IconFolderSetting from './iconFolderSetting';
-import { DEFAULT_SETTINGS } from '@/settings/data';
+import { defaults } from '@/settings/data';
 import helper from '@/settings/helper';
 import { ResetButtonComponent } from '@/settings/ResetButtonComponent';
 
 const values = {
   min: 10,
   max: 64,
-  default: DEFAULT_SETTINGS.fontSize,
+  default: defaults.fontSize,
   step: 1,
 };
 
@@ -28,9 +28,7 @@ export default class IconFontSizeSetting extends IconFolderSetting {
       slider
         .setLimits(values.min, values.max, values.step)
         .setDynamicTooltip()
-        .setValue(
-          this.plugin.getSettings().fontSize ?? DEFAULT_SETTINGS.fontSize,
-        )
+        .setValue(this.plugin.getSettings().fontSize ?? defaults.fontSize)
         .onChange(async (val) => {
           this.plugin.getSettings().fontSize = val;
           await this.plugin.saveIconFolderData();
